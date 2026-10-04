@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Discover · Convene</title>
+<meta name="description" content="Find events by who you'd meet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+<link rel="stylesheet" href="../assets/css/patterns.css">
+<link rel="stylesheet" href="../assets/css/mobile.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234B2FE8'/><text x='16' y='23' font-family='Georgia,serif' font-size='19' fill='white' text-anchor='middle'>C</text></svg>">
+</head>
+<body class="m">
+<div class="device">
+<div class="statusbar" aria-hidden="true">
+  <span>9:41</span>
+  <span class="island"></span>
+  <span class="sb-icons">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.6c2.3 0 4.4.9 6 2.4l1.1-1.2A10.3 10.3 0 0 0 8 1 10.3 10.3 0 0 0 .9 3.8L2 5c1.6-1.5 3.7-2.4 6-2.4zm0 3.3c1.4 0 2.6.5 3.6 1.4l1.1-1.2A7 7 0 0 0 8 4.3a7 7 0 0 0-4.7 1.8l1.1 1.2c1-.9 2.2-1.4 3.6-1.4zm0 3.3c.6 0 1.1.2 1.5.6L8 11.4 6.5 9.8c.4-.4.9-.6 1.5-.6z"/></svg>
+    <svg width="27" height="13" viewBox="0 0 27 13" fill="none"><rect x=".5" y=".5" width="23" height="12" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill="currentColor" opacity=".45"/></svg>
+  </span>
+</div>
+<main class="screen">
+  <div class="navbar">
+    <div class="left"></div><div class="title"></div>
+    <div class="right">
+      <button class="nav-icon" data-theme-toggle aria-pressed="false" aria-label="Toggle dark mode"><span class="theme-icon">☀</span></button>
+      <span class="avatar av-3" style="border:0">MR</span>
+    </div>
+  </div>
+  <h1 class="ltitle">Discover</h1>
+
+  <form class="ask" onsubmit="event.preventDefault();toast('Re-ranking 1,284 upcoming events…')">
+    <svg class="ai-mark" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0l1.6 4.5L14 6l-4.4 1.5L8 12 6.4 7.5 2 6l4.4-1.5z"/><path d="M13 10.5l.7 1.9 1.8.6-1.8.6-.7 1.9-.7-1.9-1.8-.6 1.8-.6z"/></svg>
+    <textarea id="ask" rows="2" aria-label="Describe who you want to meet">Dinners where I'd meet payments founders, next 3 weeks</textarea>
+    <button type="submit" aria-label="Search">↑</button>
+  </form>
+  <div class="scope" data-toggle-group="multi">
+    <span class="lbl">Matching from</span>
+    <button class="scope-chip" type="button" aria-pressed="true">Your profile</button>
+    <button class="scope-chip" type="button" aria-pressed="true">7 past events</button>
+    <button class="scope-chip" type="button" aria-pressed="true">Mutuals</button>
+    <button class="scope-chip" type="button" aria-pressed="false">Calendar</button>
+  </div>
+
+  <section class="msec">
+    <div class="msec-h"><h2>Best room for you</h2><span class="t-sm t-3">5 matches</span></div>
+    <div class="pad">
+      <article class="ecard">
+        <a class="cover art-1" href="event.html">Fintech Founders<br>Dinner<span class="fit fit-lg" style="--pct:94"><span class="ring"></span>94 fit</span></a>
+        <div class="body">
+          <div>
+            <p class="e-date">Thu, Oct 22 · 7:00 PM</p>
+            <a href="event.html" class="e-title" style="display:block;margin-top:2px">Fintech Founders Dinner</a>
+            <p class="e-meta" style="margin-top:2px">Soho · Ledger Collective · 8 seats left</p>
+          </div>
+          <div class="why">
+            <svg class="ai-mark" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0l1.6 4.5L14 6l-4.4 1.5L8 12 6.4 7.5 2 6l4.4-1.5z"/><path d="M13 10.5l.7 1.9 1.8.6-1.8.6-.7 1.9-.7-1.9-1.8-.6 1.8-.6z"/></svg> You'd meet <strong>4 seed-stage payments founders</strong><button class="cite" type="button">1<span class="cite-pop"><span class="src">Guest list · 32 confirmed</span><span class="snip">4 confirmed guests list their stage as <mark>Seed</mark> and category as <mark>payments infrastructure</mark>: Ana Ferreira, Deepak Shah, Tomás Vidal, Nnamdi Eze.</span><a class="jump" href="event.html">Open guest list →</a></span></button>,
+            and two people you've met before are going<button class="cite" type="button">2<span class="cite-pop"><span class="src">Mutual network</span><span class="snip">You and <mark>Ana Ferreira</mark> both attended Payments Infra Dinner (Jul). You and <mark>Deepak Shah</mark> both follow the Ledger Collective calendar.</span><a class="jump" href="#">View connections →</a></span></button>.
+          </div>
+          <div class="hs sp wrap">
+            <span class="confidence" data-level="high"><span class="bars"><i></i><i></i><i></i></span> High · 3 signals</span>
+            <div class="feedback">
+              <button type="button" data-fb="Noted — more rooms like this.">Good match</button>
+              <button type="button" data-fb="Noted — fewer payments dinners.">Not for me</button>
+            </div>
+          </div>
+          <div class="hs sp" style="padding-top:2px">
+            <div class="hs g6">
+              <div class="avatar-stack">
+                <span class="avatar avatar-sm av-1">AF</span><span class="avatar avatar-sm av-2">DS</span>
+                <span class="avatar avatar-sm av-3">TV</span><span class="avatar avatar-sm more">+29</span>
+              </div>
+              <span class="t-xs t-2">Ana, Deepak +30</span>
+            </div>
+            <a class="chip-btn" href="event.html">$85 · View</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="msec">
+    <div class="msec-h"><h2>Also worth a look</h2></div>
+    <div class="pad vs">
+      <a class="mrow" href="event.html">
+        <div class="thumb art-3">Design<br>Systems</div>
+        <div class="grow">
+          <p class="e-date">Tue, Oct 28 · 6:30 PM</p>
+          <p class="mrow-t">Design Systems Night</p>
+          <p class="e-meta">Williamsburg · Free · Waitlist</p>
+          <p class="why-line">Matches your design-tooling interest<button class="cite" type="button">1<span class="cite-pop"><span class="src">Your profile</span><span class="snip">Your focus areas include <mark>design systems</mark>. You starred 4 design-systems events in the last 90 days.</span><a class="jump" href="#">Edit profile →</a></span></button>, but the room is 74% IC-level<button class="cite" type="button">2<span class="cite-pop"><span class="src">Guest list composition</span><span class="snip">Of 118 confirmed, <mark>74%</mark> list IC roles. Founders are <mark>9%</mark>, below what you usually engage with.</span><a class="jump" href="#">See composition →</a></span></button>.</p>
+        </div>
+        <span class="fit" style="--pct:81"><span class="ring"></span>81</span>
+      </a>
+
+      <a class="mrow" href="event.html">
+        <div class="thumb art-6">Operators<br>Breakfast</div>
+        <div class="grow">
+          <p class="e-date">Wed, Nov 4 · 8:30 AM</p>
+          <p class="mrow-t">Series A Operators Breakfast</p>
+          <p class="e-meta">Flatiron · $40 · Approval</p>
+          <p class="why-line">Room skews one stage ahead of you<button class="cite" type="button">1<span class="cite-pop"><span class="src">Guest list composition</span><span class="snip">18 of 24 confirmed guests are <mark>Series A or later</mark>. Your profile says <mark>Seed</mark>.</span><a class="jump" href="#">See composition →</a></span></button>. Useful if you're raising.</p>
+        </div>
+        <span class="fit" style="--pct:76"><span class="ring"></span>76</span>
+      </a>
+
+      <a class="mrow" href="event.html">
+        <div class="thumb art-4">Winter<br>Summit</div>
+        <div class="grow">
+          <p class="e-date">Tue, Dec 2 · 9:00 AM</p>
+          <p class="mrow-t">Winter Product Summit</p>
+          <p class="e-meta">Jersey City · $295 · 1,200 capacity</p>
+          <p class="why-line">⊘ The host hid the guest list, so there's no room to score. Convene won't guess from the description.</p>
+        </div>
+        <span class="pill">No score</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="msec">
+    <div class="msec-h"><h2>People you keep missing</h2></div>
+    <div class="hscroll">
+      <div class="pcard">
+        <div class="hs"><span class="avatar av-2">DS</span><div><p class="nm">Deepak Shah</p><p class="rl">Founder, Cadence Pay</p></div></div>
+        <p class="why-line" style="margin:0">On 4 guest lists you skipped<button class="cite" type="button">1<span class="cite-pop"><span class="src">Overlap history</span><span class="snip">Deepak was confirmed at <mark>4 events</mark> this year where you registered or were invited. You've never both checked in.</span><a class="jump" href="#">See overlaps →</a></span></button></p>
+        <p class="t-xs" style="color:var(--accent-text);font-weight:600">Going to Fintech Founders Dinner</p>
+      </div>
+      <div class="pcard">
+        <div class="hs"><span class="avatar av-7">LC</span><div><p class="nm">Lena Cho</p><p class="rl">Head of Risk, Northwind</p></div></div>
+        <p class="why-line" style="margin:0">3 shared guest lists, never met<button class="cite" type="button">1<span class="cite-pop"><span class="src">Overlap history</span><span class="snip">You and Lena were both confirmed at <mark>3 events</mark> in 2026. Neither of you checked in at the same one.</span><a class="jump" href="#">See overlaps →</a></span></button></p>
+        <p class="t-xs" style="color:var(--accent-text);font-weight:600">Requested a seat at Founders Dinner</p>
+      </div>
+    </div>
+    <p class="msec-foot">Based on public guest lists only.</p>
+  </section>
+</main>
+<nav class="tabbar" aria-label="Tabs">
+  <a href="discover.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z" fill="currentColor"/></svg>Discover</a>
+  <a href="#" data-toast="My tickets isn't part of this prototype."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3.5 7.5h17v3a1.8 1.8 0 0 0 0 3.6v3h-17v-3a1.8 1.8 0 0 0 0-3.6z"/><path d="M14.5 7.5v10" stroke-dasharray="2 2"/></svg>Tickets</a>
+  <a href="host.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8.5 3v4M15.5 3v4"/></svg>Hosting</a>
+  <a href="#" data-toast="Profile isn't part of this prototype."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg>You</a>
+</nav>
+</div>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

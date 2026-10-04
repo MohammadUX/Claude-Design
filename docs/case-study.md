@@ -1,7 +1,7 @@
 # Convene — case study
 
-**An event platform where the guest list is the product.**
-Concept piece, 2026. Ten screens covering event creation, ticketing, the money layer and
+**An iOS event app where the guest list is the product.**
+Concept piece, 2026. Ten iPhone screens covering event creation, ticketing, the money layer and
 two-sided AI matchmaking.
 
 ---
@@ -56,9 +56,13 @@ alone. The same match graph serves the attendee (*which room is for me*) and the
 **Attendee (3)** — Discover, Event page, Checkout
 **Organizer (7)** — Home, Create event, Registration, Guests, Money, Promotions, Audience
 
-The copilot is a docked panel on organizer screens, never a page of its own — matching how
-Asana, ClickUp, HoneyBook and Seline all ship assistants beside the work rather than away
-from it.
+The copilot is never a separate chat tab. Its suggestions appear as cards inside the screen
+they're about (Hosting, Registration, Money, Promo codes, Audience), the same principle as Asana,
+ClickUp, HoneyBook and Seline docking their assistants beside the work. On a phone that means
+inline cards rather than a side panel.
+
+Citations open on tap as a sheet pinned to the bottom of the screen, because a hover popover
+anchored to a small chip doesn't fit a 390pt-wide display.
 
 ### The core screen: Guests
 14 people want 8 seats. The queue is ordered by fit, not by request time, and every rank
@@ -130,8 +134,10 @@ Modelled on Stripe Connect mechanics.
 
 ## 9. Build notes
 
-Static HTML, no framework, no build step. Three stylesheets (`tokens.css`, `app.css`,
-`patterns.css`) and one ~320-line script. Tokens drive a full light and dark theme; the AI
+Static HTML, no framework, no build step. The iPhone screens live in `mobile/` and add one
+stylesheet (`mobile.css`: device frame, status bar, nav bar, tab bar, sheets, iOS controls) on
+top of the shared `tokens.css`, `app.css` and `patterns.css`, plus one ~340-line script.
+`mobile/shots/` holds 2x PNG exports of every screen, first-screen and full-length. Tokens drive a full light and dark theme; the AI
 primitives live in their own stylesheet so the "AI design system" is legible as a separate
 layer rather than scattered through component CSS.
 

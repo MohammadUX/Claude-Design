@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Registration · Convene</title>
+<meta name="description" content="Ticket types, approval and who pays the fees.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+<link rel="stylesheet" href="../assets/css/patterns.css">
+<link rel="stylesheet" href="../assets/css/mobile.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234B2FE8'/><text x='16' y='23' font-family='Georgia,serif' font-size='19' fill='white' text-anchor='middle'>C</text></svg>">
+</head>
+<body class="m">
+<div class="device">
+<div class="statusbar" aria-hidden="true">
+  <span>9:41</span>
+  <span class="island"></span>
+  <span class="sb-icons">
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.6c2.3 0 4.4.9 6 2.4l1.1-1.2A10.3 10.3 0 0 0 8 1 10.3 10.3 0 0 0 .9 3.8L2 5c1.6-1.5 3.7-2.4 6-2.4zm0 3.3c1.4 0 2.6.5 3.6 1.4l1.1-1.2A7 7 0 0 0 8 4.3a7 7 0 0 0-4.7 1.8l1.1 1.2c1-.9 2.2-1.4 3.6-1.4zm0 3.3c.6 0 1.1.2 1.5.6L8 11.4 6.5 9.8c.4-.4.9-.6 1.5-.6z"/></svg>
+    <svg width="27" height="13" viewBox="0 0 27 13" fill="none"><rect x=".5" y=".5" width="23" height="12" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill="currentColor" opacity=".45"/></svg>
+  </span>
+</div>
+<main class="screen" data-order data-discount-pct="0" data-absorb="false">
+  <div data-tier data-price="85" data-qty="1" data-max="1" hidden></div>
+  <div class="navbar">
+    <div class="left"><a class="nav-btn" href="host.html"><span class="chev">‹</span>Hosting</a></div>
+    <div class="title"></div>
+    <div class="right"><button class="nav-btn strong" style="padding:0" data-toast="Changes saved.">Save</button></div>
+  </div>
+  <h1 class="ltitle">Registration</h1>
+  <p class="msec-cap" style="padding-top:2px">Fintech Founders Dinner · Thu 22 Oct</p>
+<nav class="pills" aria-label="Event sections">
+  <a href="guests.html">Guests</a>
+  <a href="tickets.html" aria-current="page">Registration</a>
+  <a href="promos.html">Promo codes</a>
+  <a href="audience.html">Audience</a>
+</nav>
+
+  <div class="group" style="margin-top:16px">
+    <label class="cell" for="r1"><span class="lbl">Registration open</span><span class="ios-switch"><input type="checkbox" id="r1" checked><span></span></span></label>
+    <label class="cell" for="r2"><span class="lbl">Require approval</span><span class="ios-switch"><input type="checkbox" id="r2" checked><span></span></span></label>
+    <label class="cell" for="r3"><span class="lbl">Waitlist when full</span><span class="ios-switch"><input type="checkbox" id="r3" checked><span></span></span></label>
+    <div class="cell"><span class="lbl">Capacity</span><span class="val">40</span><span class="chev">›</span></div>
+  </div>
+
+  <section class="msec">
+    <div class="msec-h"><h2>Tickets</h2><button class="link" data-open-target="newtier">Add</button></div>
+    <div class="group">
+      <div class="cell"><div class="lbl"><p style="font-weight:600">Seat at the table</p><p class="sub">Sales close 21 Oct · 24 sold</p></div><span class="val" style="color:var(--text);font-weight:600">$85</span><span class="chev">›</span></div>
+      <div class="cell"><div class="lbl"><p style="font-weight:600">Founder's table <span class="pill pill-warn">3 left</span></p><p class="sub">Seated with a host · 8 sold</p></div><span class="val" style="color:var(--text);font-weight:600">$140</span><span class="chev">›</span></div>
+      <div class="cell"><div class="lbl"><p style="font-weight:600">Community rate</p><p class="sub">Hidden · unlocks with COMMUNITY</p></div><span class="val" style="color:var(--text);font-weight:600">$35</span><span class="chev">›</span></div>
+    </div>
+  </section>
+
+  <section class="msec">
+    <div class="msec-h"><h2>Fees</h2></div>
+    <div class="group">
+      <label class="cell" for="absorb"><div class="lbl"><p>Absorb fees yourself</p><p class="sub">Guests see the ticket price, not price plus fees</p></div><span class="ios-switch"><input type="checkbox" id="absorb" data-absorb-toggle><span></span></span></label>
+    </div>
+    <div class="card-m" style="margin-top:12px">
+      <p class="eyebrow" style="margin-bottom:10px">What a guest pays for one seat</p>
+      <div class="fees">
+        <div class="fee-line"><span class="lbl">Seat at the table</span><span class="amt" data-f-subtotal>$85.00</span></div>
+        <div class="fee-line"><span class="lbl">Platform fee · 5%</span><span class="amt" data-f-platform>$4.25</span></div>
+        <div class="fee-line"><span class="lbl">Card processing</span><span class="amt" data-f-processor>$2.77</span></div>
+        <div class="fee-line"><span class="lbl">Sales tax</span><span class="amt" data-f-tax>$8.17</span></div>
+        <div class="fee-line total"><span class="lbl" style="color:var(--text)">Guest pays</span><span class="amt" data-f-total>$100.19</span></div>
+      </div>
+      <div class="callout callout-money" style="margin-top:12px"><span>↓</span><div>You receive <strong class="num" data-f-receive>$85.00</strong> per seat, paid out the next business day.</div></div>
+    </div>
+  </section>
+
+  <section class="msec">
+    <div class="pad">
+      <article class="ai-card">
+        <div class="ai-card-head"><span class="ai-label"><svg class="ai-mark" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0l1.6 4.5L14 6l-4.4 1.5L8 12 6.4 7.5 2 6l4.4-1.5z"/><path d="M13 10.5l.7 1.9 1.8.6-1.8.6-.7 1.9-.7-1.9-1.8-.6 1.8-.6z"/></svg> Suggested ticket</span><span class="staged-badge">Waiting for you</span></div>
+        <div class="ai-card-body vs" style="gap:12px">
+          <p>Founder's table sold out in under 40 hours at your last two dinners<button class="cite" type="button">1<span class="cite-pop"><span class="src">Past events · 2</span><span class="snip">Founders Dinner (Jun): 12 seats sold in <mark>31 hours</mark>. (Mar): <mark>38 hours</mark>. Both at $140.</span><a class="jump" href="#">Compare →</a></span></button>. It's priced below what this room pays.</p>
+          <dl class="payload">
+            <dt>Action</dt><dd>Add a "Host's table" ticket</dd>
+            <dt>Details</dt><dd>6 seats · $190 · released 15 Oct</dd>
+            <dt>Impact</dt><dd>+$1,140 if it sells out</dd>
+          </dl>
+          <p class="t-xs t-3">Six more seats also changes the room: founders go to 66% unless they come from another group.</p>
+        </div>
+        <div class="ai-card-foot">
+          <button class="chip-btn" data-approve="Host's table added: 6 seats at $190.">Add ticket</button>
+          <button class="chip-btn plain" data-discard>Dismiss</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="msec">
+    <div class="msec-h"><h2>Questions</h2><button class="link" data-toast="Question added.">Add</button></div>
+    <div class="group">
+      <div class="cell"><div class="lbl"><p>Company and role</p><p class="sub">Short answer · on name card</p></div><span class="pill">Required</span></div>
+      <div class="cell"><div class="lbl"><p>What are you working on?</p><p class="sub" style="color:var(--accent-text)">Used for matching and seating</p></div><span class="pill">Required</span></div>
+      <div class="cell"><div class="lbl"><p>Raising in the next 6 months?</p><p class="sub">Yes / No · hosts only</p></div><span class="pill">Optional</span></div>
+      <div class="cell"><div class="lbl"><p>Dietary needs</p><p class="sub">Pick one</p></div><span class="pill">Required</span></div>
+    </div>
+  </section>
+
+  <section class="msec">
+    <p class="msec-cap">Emails</p>
+    <div class="group ic">
+      <button class="cell" data-open-target="email"><span class="cell-ic ic-mute">◷</span><span class="lbl">Waiting for approval</span><span class="val">14 sent</span><span class="chev">›</span></button>
+      <button class="cell" data-open-target="email"><span class="cell-ic ic-ok">✓</span><span class="lbl">You're going</span><span class="val">32 sent</span><span class="chev">›</span></button>
+      <button class="cell" data-open-target="email"><span class="cell-ic ic-bad">✕</span><span class="lbl">Declined</span><span class="val">7 sent</span><span class="chev">›</span></button>
+    </div>
+  </section>
+</main>
+
+<div class="scrim" data-scrim-for="email"></div>
+<div class="sheet" id="email" role="dialog" aria-modal="true" aria-label="Edit email">
+  <div class="grabber"></div>
+  <div class="sheet-head"><span class="left"><button class="nav-btn" data-close="email">Cancel</button></span><span class="title">You're going</span><span class="right"><button class="nav-btn strong" data-close="email" data-toast="Email updated.">Save</button></span></div>
+  <div class="sheet-body vs" style="gap:14px">
+    <div class="group">
+      <div class="fcell"><label for="es">Subject</label><input class="cin" id="es" value="You're in: Fintech Founders Dinner, 22 Oct"></div>
+      <div class="fcell"><label for="eb">Message</label><textarea class="cin" id="eb" rows="7">Hi {{first_name}},
+
+You're confirmed for Thursday. You're at {{table_name}}, and the topic is {{table_theme}}.
+
+Doors at 7:00, dinner at 7:45, hard stop at 10:00.
+
+Rina</textarea></div>
+    </div>
+    <p class="msec-foot" style="padding-top:0">Table name and topic come from the seating plan, so guests know who they'll sit with before they arrive.</p>
+  </div>
+</div>
+
+<div class="scrim" data-scrim-for="newtier"></div>
+<div class="sheet" id="newtier" role="dialog" aria-modal="true" aria-label="New ticket">
+  <div class="grabber"></div>
+  <div class="sheet-head"><span class="left"><button class="nav-btn" data-close="newtier">Cancel</button></span><span class="title">New ticket</span><span></span></div>
+  <div class="sheet-body vs" style="gap:14px">
+    <div class="group">
+      <div class="fcell"><label for="tn">Name</label><input class="cin" id="tn" placeholder="Host's table"></div>
+      <div class="cell"><span class="lbl">Price</span><input class="cin num" id="tp" placeholder="$0.00" inputmode="decimal" aria-label="Price"></div>
+      <div class="cell"><span class="lbl">Quantity</span><input class="cin num" id="tq" placeholder="Unlimited" inputmode="numeric" aria-label="Quantity"></div>
+    </div>
+    <div class="group">
+      <label class="cell" for="t1"><span class="lbl">Require approval</span><span class="ios-switch"><input type="checkbox" id="t1" checked><span></span></span></label>
+      <label class="cell" for="t2"><span class="lbl">Hidden, unlock with a code</span><span class="ios-switch"><input type="checkbox" id="t2"><span></span></span></label>
+    </div>
+  </div>
+  <div class="sheet-foot"><button class="mbtn" data-close="newtier" data-toast="Ticket created.">Create ticket</button></div>
+</div>
+<nav class="tabbar" aria-label="Tabs">
+  <a href="discover.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z" fill="currentColor"/></svg>Discover</a>
+  <a href="#" data-toast="My tickets isn't part of this prototype."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3.5 7.5h17v3a1.8 1.8 0 0 0 0 3.6v3h-17v-3a1.8 1.8 0 0 0 0-3.6z"/><path d="M14.5 7.5v10" stroke-dasharray="2 2"/></svg>Tickets</a>
+  <a href="host.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8.5 3v4M15.5 3v4"/></svg>Hosting</a>
+  <a href="#" data-toast="Profile isn't part of this prototype."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg>You</a>
+</nav>
+</div>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

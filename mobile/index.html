@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Convene</title>
+<meta name="description" content="An iOS event app where the guest list is the product. Ten screens: ticketing, payments, promo codes and AI matchmaking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/app.css">
+<style>
+  /* Layout: a quiet editorial header, then the screens as a contact sheet of phones. */
+  :root { --g-desk: #ECEAF0; --g-bezel: #0B0B0D; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --g-desk: #0B0A0E; --g-bezel: #2A2930; color-scheme: dark; } }
+  :root[data-theme="dark"] { --g-desk: #0B0A0E; --g-bezel: #2A2930; color-scheme: dark; }
+  body { background: var(--g-desk); color: var(--text); }
+  .wrap-g { max-width: 1240px; margin: 0 auto; padding-inline: 24px; padding-block: 28px 80px; }
+  .top { display: flex; align-items: center; gap: 12px; }
+  .top .grow { flex: 1; }
+  .lede { max-width: 760px; margin: 64px 0 56px; }
+  .lede h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.6rem, 6vw, 4.2rem); line-height: 1.02; letter-spacing: -0.02em; margin-top: 14px; text-wrap: balance; }
+  .lede p.sub { margin-top: 20px; font-size: 1.0625rem; color: var(--text-2); max-width: 58ch; line-height: 1.6; }
+  .facts { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 28px; }
+  .facts div { display: flex; flex-direction: column; gap: 4px; }
+  .facts b { font-size: 0.9375rem; font-weight: 600; }
+  .group-h { display: flex; align-items: baseline; gap: 14px; margin: 8px 0 22px; border-top: 1px solid var(--border-strong); padding-top: 18px; }
+  .group-h h2 { font-size: 1.25rem; font-weight: 680; letter-spacing: -0.015em; }
+  .grid-p { display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 40px 28px; margin-bottom: 64px; }
+  .shot { margin: 0; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .phone { display: block; padding: 7px; border-radius: 40px; background: var(--g-bezel); box-shadow: 0 18px 40px rgba(22,21,26,.18); transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease); max-width: 280px; }
+  .phone:hover { transform: translateY(-3px); box-shadow: 0 26px 50px rgba(22,21,26,.24); }
+  .phone img { display: block; width: 100%; height: auto; border-radius: 33px; }
+  .cap-t { font-weight: 650; font-size: 1rem; display: flex; gap: 10px; align-items: baseline; }
+  .cap-t .num { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-3); font-weight: 500; }
+  .cap-d { margin-top: 6px; font-size: 0.875rem; color: var(--text-2); line-height: 1.5; max-width: 34ch; }
+  .cap-l { margin-top: 10px; display: flex; gap: 16px; font-size: 0.8125rem; font-weight: 600; }
+  .cap-l a { color: var(--accent-text); }
+  .cap-l a:hover { text-decoration: underline; }
+  .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; padding-top: 18px; border-top: 1px solid var(--border-strong); }
+  .notes h3 { font-size: 1rem; font-weight: 650; }
+  .notes p { margin-top: 8px; font-size: 0.9rem; color: var(--text-2); line-height: 1.55; }
+  .foot { margin-top: 56px; font-size: 0.8125rem; color: var(--text-3); }
+  @media (max-width: 620px) { .wrap-g { padding-inline: 16px; } .lede { margin: 40px 0 40px; } .grid-p { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 32px 16px; } .phone { border-radius: 26px; padding: 5px; } .phone img { border-radius: 21px; } }
+</style>
+</head>
+<body>
+<div class="wrap-g">
+  <header class="top">
+    <span class="brand-mark">C</span><span class="brand-name">Convene</span>
+    <span class="grow"></span>
+    <button class="btn btn-ghost btn-icon" data-theme-toggle aria-pressed="false" aria-label="Toggle dark mode"><span class="theme-icon">☀</span></button>
+    <a class="btn btn-primary btn-sm" href="discover.html">Open the app</a>
+  </header>
+
+  <section class="lede">
+    <p class="eyebrow">iOS app concept · events, ticketing &amp; payments · 2026</p>
+    <h1>The guest list is the product.</h1>
+    <p class="sub">Luma and Eventbrite are very good at selling tickets. Convene is built around who ends up in the room.
+      Guests pick events by the people they'd meet. Hosts approve requests by fit, not by who asked first,
+      and use promo codes to bring in the people the room is missing.</p>
+    <div class="facts">
+      <div><span class="eyebrow">Platform</span><b>iPhone, iOS</b></div>
+      <div><span class="eyebrow">Screens</span><b>3 for guests, 7 for hosts</b></div>
+      <div><span class="eyebrow">Compared with</span><b>Luma, Eventbrite, Posh, Partiful</b></div>
+    </div>
+  </section>
+
+  <div class="group-h"><h2>Guest</h2><span class="t-sm t-3">Finding an event and buying a ticket</span></div>
+  <div class="grid-p">
+      <figure class="shot">
+        <a class="phone" href="discover.html" aria-label="Open Discover"><img src="shots/discover.png" alt="Discover screen" loading="lazy" width="390" height="844"></a>
+        <figcaption>
+          <p class="cap-t"><span class="num">01</span>Discover</p>
+          <p class="cap-d">Search by who you want to meet. Every match shows why it fits, and one event gets no score because the host hid the guest list.</p>
+          <p class="cap-l"><a href="discover.html">Try it</a><a href="shots/full/discover.png">Full-length PNG</a></p>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="phone" href="event.html" aria-label="Open Event page"><img src="shots/event.png" alt="Event page screen" loading="lazy" width="390" height="844"></a>
+        <figcaption>
+          <p class="cap-t"><span class="num">02</span>Event page</p>
+          <p class="cap-d">Named people you&#x27;d meet and the evidence behind each one, plus the room&#x27;s makeup before you pay.</p>
+          <p class="cap-l"><a href="event.html">Try it</a><a href="shots/full/event.png">Full-length PNG</a></p>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="phone" href="checkout.html" aria-label="Open Checkout"><img src="shots/checkout.png" alt="Checkout screen" loading="lazy" width="390" height="844"></a>
+        <figcaption>
+          <p class="cap-t"><span class="num">03</span>Checkout</p>
+          <p class="cap-d">Ticket types, promo code, and each fee on its own line. No AI on this screen, on purpose.</p>
+          <p class="cap-l"><a href="checkout.html">Try it</a><a href="shots/full/checkout.png">Full-length PNG</a></p>
+        </figcaption>
+      </figure>
+  </div>
+
+  <div class="group-h"><h2>Host</h2><span class="t-sm t-3">Running the event and the money</span></div>
+  <div class="grid-p">
+      <figure class="shot">
+        <a class="phone" href="host.html" aria-label="Open Hosting"><img src="shots/host.png" alt="Hosting screen" loading="lazy" width="390" height="844"></a>
+        <figcaption>
+          <p class="cap-t"><span class="num">04</span>Hosting</p>
+          <p class="cap-d">The host&#x27;s home: sales, next payout, decisions waiting, and one copilot suggestion that does nothing until approved.</p>
+          <p class="cap-l"><a href="host.html">Try it</a><a href="shots/full/host.png">Full-length PNG</a></p>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="phone" href="create.html" aria-label="Open New event"><img src="shots/create.png" alt="New event screen" loading="lazy" width="390" height="844"></a>
+        <figcaption>
+          <p class="cap-t"><span class="num">05</span>New event</p>
+          <p class="cap-d">Six fields to publish, plus an estimate of who the event would reach that says which number is least certain.</p>
+          <p class="cap-l"><a href="create.html">Try it</a><a href="shots/full/create.png">Full-length PNG</a></p>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="phone" href="tickets.html" aria-label="Open Registration"><img src="shots/tickets.png" alt="Registration screen" loading="lazy" width="390" height="844"></a>
+        <figcaption>
+          <p class="cap-t"><span class="num">06</span>Registration</p>
+          <p class="cap-d">Ticket types, approval, questions, and a fees switch with a live preview of what the guest pays.</p>
+          <p class="cap-l"><a href="tickets.html">Try it</a><a href="shots/full/tickets.png">Full-length PNG</a></p>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="phone" href="guests.html" aria-label="Open Guests"><img src="shots/guests.png" alt="Guests screen" loading="lazy" width="390" height="844"></a>
+        <figcaption>
+          <p class="cap-t"><span class="num">07</span>Guests</p>
+          <p class="cap-d">The main screen. 14 requests for 8 seats, ranked by fit instead of arrival time. The host can still overrule the ranking.</p>
+          <p class="cap-l"><a href="guests.html">Try it</a><a href="shots/full/guests.png">Full-length PNG</a></p>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="phone" href="money.html" aria-label="Open Money"><img src="shots/money.png" alt="Money screen" loading="lazy" width="390" height="844"></a>
+        <figcaption>
+          <p class="cap-t"><span class="num">08</span>Money</p>
+          <p class="cap-d">Balance, payouts, refunds and a dispute with evidence ready to send. The copilot can suggest, never move money.</p>
+          <p class="cap-l"><a href="money.html">Try it</a><a href="shots/full/money.png">Full-length PNG</a></p>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="phone" href="promos.html" aria-label="Open Promo codes"><img src="shots/promos.png" alt="Promo codes screen" loading="lazy" width="390" height="844"></a>
+        <figcaption>
+          <p class="cap-t"><span class="num">09</span>Promo codes</p>
+          <p class="cap-d">Codes reported by money given away and by who they actually brought in.</p>
+          <p class="cap-l"><a href="promos.html">Try it</a><a href="shots/full/promos.png">Full-length PNG</a></p>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="phone" href="audience.html" aria-label="Open Audience"><img src="shots/audience.png" alt="Audience screen" loading="lazy" width="390" height="844"></a>
+        <figcaption>
+          <p class="cap-t"><span class="num">10</span>Audience</p>
+          <p class="cap-d">Members ranked by fit, with a breakdown of every score and what Convene doesn&#x27;t know.</p>
+          <p class="cap-l"><a href="audience.html">Try it</a><a href="shots/full/audience.png">Full-length PNG</a></p>
+        </figcaption>
+      </figure>
+  </div>
+
+  <section class="notes">
+    <div><h3>AI shows its sources</h3><p>Every match and suggestion has small numbered markers. Tap one to see the exact data behind that claim. Fit scores are guesses, so they come with evidence. Prices are facts, so they don't.</p></div>
+    <div><h3>Nothing runs without the host</h3><p>Copilot suggestions say what will happen, to whom, and what it costs, then wait. Money is never moved automatically, and checkout has no AI at all.</p></div>
+    <div><h3>It admits what it doesn't know</h3><p>An event with a hidden guest list gets no score. A member's profile lists what Convene can't see. That's what makes the other scores worth trusting.</p></div>
+  </section>
+
+  <p class="foot">A concept piece. All people, events and figures are made up. Not affiliated with Luma, Eventbrite, Posh or Partiful.</p>
+</div>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

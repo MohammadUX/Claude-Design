@@ -1,65 +1,74 @@
 # Convene
 
-**An event platform where the guest list is the product.** A concept design piece —
-ten screens covering event creation, ticketing, payments, coupons, and two-sided AI matchmaking.
+**An iOS event app where the guest list is the product.** A portfolio design concept:
+ten iPhone screens covering event creation, ticketing, payments, promo codes and two-sided
+AI matchmaking.
 
-> Luma and Eventbrite optimise for selling a ticket.
-> Convene optimises for who ends up in the room.
+> Luma and Eventbrite are very good at selling tickets.
+> Convene is built around who ends up in the room.
 
-## Run it
+## Open it
 
-No build step, no dependencies. Open `index.html` in a browser, or:
+Start at **[`mobile/index.html`](mobile/index.html)**, the gallery of all ten screens in phone
+frames. Click any phone to use that screen. On a desktop browser each screen renders inside an
+iPhone frame; on a real phone it fills the screen.
+
+No build step and no dependencies. Double-click the file, or run:
 
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 8000   # then open http://localhost:8000/mobile/
 ```
-
-Then visit <http://localhost:8000>.
 
 ## The screens
 
-**Attendee**
+**Guest**
 | | Screen | What it shows |
 |---|---|---|
-| 01 | [`discover.html`](discover.html) | Natural-language search, fit-ranked results, cited evidence, one deliberate refusal state |
-| 02 | [`event.html`](event.html) | Public event page — named people you'd meet, with the evidence |
-| 03 | [`checkout.html`](checkout.html) | Tiers, coupon, itemised fees, ticket as an object. Zero AI, on purpose |
+| 01 | [`discover`](mobile/discover.html) | Search by who you want to meet; every match explains why |
+| 02 | [`event`](mobile/event.html) | Named people you'd meet, the room's makeup, "Request a seat" |
+| 03 | [`checkout`](mobile/checkout.html) | Ticket types, promo code, each fee on its own line, ticket with QR. No AI, on purpose |
 
-**Organizer**
+**Host**
 | | Screen | What it shows |
 |---|---|---|
-| 04 | [`dashboard.html`](dashboard.html) | Console overview with the docked copilot and staged proposals |
-| 05 | [`create.html`](create.html) | Six-field creation plus a projected-composition estimate |
-| 06 | [`tickets.html`](tickets.html) | Tiers, approval, questions, absorb-or-pass-on fees |
-| 07 | [`guests.html`](guests.html) | **Core screen** — 14 requests, 8 seats, ranked by fit not arrival |
-| 08 | [`money.html`](money.html) | Balance, payouts, ledger, refunds, dispute packet |
-| 09 | [`coupons.html`](coupons.html) | Codes reported on revenue *and* room composition |
-| 10 | [`audience.html`](audience.html) | Segments, lifetime value, full evidence drawer |
+| 04 | [`host`](mobile/host.html) | Sales, next payout, decisions waiting, one copilot suggestion |
+| 05 | [`create`](mobile/create.html) | Six fields to publish, plus who the event would reach |
+| 06 | [`tickets`](mobile/tickets.html) | Ticket types, approval, questions, fees switch with live preview |
+| 07 | [`guests`](mobile/guests.html) | **Main screen.** 14 requests, 8 seats, ranked by fit instead of arrival time |
+| 08 | [`money`](mobile/money.html) | Balance, payouts, refunds, dispute evidence |
+| 09 | [`promos`](mobile/promos.html) | Codes reported by money given away *and* who they brought in |
+| 10 | [`audience`](mobile/audience.html) | Members ranked by fit, with every score broken down |
 
-[`index.html`](index.html) is the case-study cover page linking all ten.
+## Images for Figma, Behance or a case study
 
-## Documentation
-
-- [`docs/research.md`](docs/research.md) — competitive teardown (Luma, Eventbrite, Posh, Partiful) with screen references
-- [`docs/ai-patterns.md`](docs/ai-patterns.md) — AI product pattern inventory, anti-patterns, and which screen uses what
-- [`docs/case-study.md`](docs/case-study.md) — the full case study: problem, positioning, decisions, trade-offs
+`mobile/shots/` has a 2x PNG (780×1688) of every screen's first view.
+`mobile/shots/full/` has full-length scroll captures of the same screens.
 
 ## Design system
 
 | File | Contents |
 |---|---|
-| `assets/css/tokens.css` | Colour, type, space, radius, elevation, motion. Full light + dark theme |
-| `assets/css/app.css` | Base, layout shells, buttons, forms, tables, cards, overlays |
-| `assets/css/patterns.css` | AI primitives (citation chip, confidence meter, staged action, blast radius, step ledger) and money primitives (fee lines, ledger rows, tiers, ticket object) |
-| `assets/js/app.js` | Prototype behaviour only — ~320 lines, no dependencies |
+| `assets/css/tokens.css` | Colours, type, spacing, radius, shadows. Light and dark themes |
+| `assets/css/patterns.css` | AI pieces (citation markers, confidence, suggestion cards) and money pieces (fee lines, tickets, QR ticket) |
+| `assets/css/mobile.css` | iOS layer: device frame, status bar, nav bar, tab bar, sheets, switches, segmented controls |
+| `assets/css/app.css` | Base styles and shared components |
+| `assets/js/app.js` | Prototype behaviour only: coupons apply, totals update, sheets open, dark mode |
 
-**The rule that governs the AI:** probabilistic features carry evidence, deterministic features
-carry none. A fit score is a claim and gets a citation. A ticket price is a fact and doesn't.
+**The rule behind the AI:** if a number is a guess, like a fit score, it shows its evidence.
+If it's a fact, like a ticket price, it doesn't.
 
-## A note on what this is
+## Documentation
 
-This is a **design deliverable**, not an application. There is no backend, no database and no
-payment processing. The JavaScript only makes the mockup demonstrable — coupons apply, totals
-recalculate, drawers open, dark mode flips. Every figure shown is invented.
+- [`docs/research.md`](docs/research.md): competitor teardown (Luma, Eventbrite, Posh, Partiful)
+- [`docs/ai-patterns.md`](docs/ai-patterns.md): AI product patterns, anti-patterns, and where each is used
+- [`docs/case-study.md`](docs/case-study.md): the full case study
 
-No affiliation with Luma, Eventbrite, Posh or Partiful.
+## Earlier desktop version
+
+The `*.html` files at the repo root are an earlier desktop web version of the same concept.
+They are superseded by `mobile/`.
+
+## What this is
+
+A **design deliverable**, not a working app. No backend, no database, no real payments.
+All people, events and figures are made up. Not affiliated with Luma, Eventbrite, Posh or Partiful.

@@ -44,7 +44,7 @@
     if (!stack) {
       stack = document.createElement("div");
       stack.className = "toast-stack";
-      document.body.appendChild(stack);
+      (document.querySelector(".device") || document.body).appendChild(stack);
     }
     const el = document.createElement("div");
     el.className = "toast";
@@ -155,6 +155,7 @@
     set("[data-f-tax]", money(tax));
     set("[data-f-total]", money(total));
     set("[data-f-count]", String(count));
+    set("[data-f-receive]", money(absorbed ? afterDiscount - platform - processor : afterDiscount));
 
     const dRow = $("[data-discount-row]", root);
     if (dRow) dRow.hidden = discount <= 0;
@@ -293,6 +294,21 @@
     if (!s) return;
     const ta = $("[data-copilot-form] textarea");
     if (ta) { ta.value = s.dataset.prompt || s.textContent.trim(); ta.focus(); }
+  });
+
+  /* --- Citations: tap to open (touch has no hover) ------------------------ */
+  document.addEventListener("click", (e) => {
+    const chip = e.target.closest(".cite");
+    if (chip && !e.target.closest(".cite-pop")) {
+      e.preventDefault();
+      const wasOpen = chip.getAttribute("data-open") === "true";
+      $$('.cite[data-open="true"]').forEach((c) => c.removeAttribute("data-open"));
+      if (!wasOpen) chip.setAttribute("data-open", "true");
+      return;
+    }
+    if (!e.target.closest(".cite-pop")) {
+      $$('.cite[data-open="true"]').forEach((c) => c.removeAttribute("data-open"));
+    }
   });
 
   /* --- Bulk selection ------------------------------------------------------ */

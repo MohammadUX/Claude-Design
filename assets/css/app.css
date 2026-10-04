@@ -22,6 +22,8 @@ ul, ol { padding: 0; list-style: none; }
 img, svg { display: block; max-width: 100%; }
 button, input, select, textarea { font: inherit; color: inherit; }
 a { color: inherit; text-decoration: none; }
+/* Components set display:flex/grid; without this, [hidden] loses to them. */
+[hidden] { display: none !important; }
 
 :focus-visible {
   outline: 2px solid var(--accent);
