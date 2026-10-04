@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discover · Convene</title>
+<meta name="description" content="Find events by who you'd meet, not by what's popular.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/patterns.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234B2FE8'/><text x='16' y='23' font-family='Georgia,serif' font-size='19' fill='white' text-anchor='middle'>C</text></svg>">
+</head>
+<body>
+<header class="pub-nav">
+  <div class="pub-nav-inner">
+    <a class="brand" href="index.html" style="padding-left:0">
+      <span class="brand-mark">C</span>
+      <span class="brand-name">Convene</span>
+    </a>
+    <nav class="row gap-5 grow t-sm" aria-label="Main">
+      <a href="discover.html" style="font-weight:620;color:var(--text)">Discover</a>
+      <a href="event.html" style="font-weight:500;color:var(--text-2)">Calendars</a>
+      <a href="checkout.html" style="color:var(--text-2)">My tickets</a>
+    </nav>
+    <button class="btn btn-ghost btn-icon" data-theme-toggle aria-pressed="false" aria-label="Toggle dark mode"><span class="theme-icon">☀</span></button>
+    <a class="btn btn-outline btn-sm" href="dashboard.html">Organizer console</a>
+    <span class="avatar avatar-sm av-3">AO</span>
+  </div>
+</header>
+<main class="pub-main">
+
+  <!-- ===== Search ===================================================== -->
+  <section style="max-width:780px;margin:0 auto var(--s-10)">
+    <p class="eyebrow" style="text-align:center">Discover</p>
+    <h1 class="display t-bal" style="text-align:center;margin-top:var(--s-2)">
+      Find the room,<br><em>not the listing.</em>
+    </h1>
+    <p class="t-2 t-bal" style="text-align:center;max-width:46ch;margin:var(--s-4) auto 0">
+      Describe who you want to meet. Convene ranks events by the people in the room —
+      and shows you the evidence behind every match.
+    </p>
+
+    <form class="copilot-input mt-8" onsubmit="event.preventDefault();toast('Re-ranking 1,284 upcoming events…')">
+      <svg class="ai-mark" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="margin:3px 0 0 4px">
+        <path d="M8 0l1.6 4.5L14 6l-4.4 1.5L8 12 6.4 7.5 2 6l4.4-1.5z"/><path d="M13 10.5l.7 1.9 1.8.6-1.8.6-.7 1.9-.7-1.9-1.8-.6 1.8-.6z"/>
+      </svg>
+      <textarea rows="1" aria-label="Describe who you want to meet">dinners where I'd meet payments people, next 3 weeks, under $100</textarea>
+      <button class="btn btn-primary btn-sm" type="submit">Search</button>
+    </form>
+
+    <!-- Pattern A6 — source scoping. The retrieval set is visible and controllable. -->
+    <div class="source-scope mt-4" style="justify-content:center" data-toggle-group="multi">
+      <span>Matching from</span>
+      <button class="scope-chip" type="button" aria-pressed="true">Your profile</button>
+      <button class="scope-chip" type="button" aria-pressed="true">7 past events</button>
+      <button class="scope-chip" type="button" aria-pressed="true">2 mutual networks</button>
+      <button class="scope-chip" type="button" aria-pressed="false">Connected calendar</button>
+    </div>
+  </section>
+
+  <div class="split-wide">
+    <!-- ===== Results ================================================== -->
+    <div>
+      <div class="row between mt-2" style="margin-bottom:var(--s-4)">
+        <div>
+          <h2 class="h2">5 rooms for you</h2>
+          <p class="t-sm t-2">Ranked by who's attending, not by ticket sales.</p>
+        </div>
+        <div class="segmented" data-toggle-group="single">
+          <button type="button" aria-pressed="true">Fit</button>
+          <button type="button" aria-pressed="false">Date</button>
+          <button type="button" aria-pressed="false">Price</button>
+        </div>
+      </div>
+
+      <div class="col gap-4">
+
+        <!-- --- Result 1 — high confidence ------------------------------- -->
+        <article class="card">
+          <div class="card-body">
+            <div class="row-t gap-4">
+              <div class="hero-art art-1 art-thumb" style="width:150px;flex:none;font-size:.95rem;padding:var(--s-3)">Fintech<br>Founders</div>
+              <div class="grow">
+                <div class="row between gap-4">
+                  <div>
+                    <div class="row gap-2 t-xs t-2">
+                      <span>Thu, Oct 22 · 7:00 PM</span><span class="dot-sep"></span><span>Soho, New York</span>
+                    </div>
+                    <h3 class="h3 mt-2"><a href="event.html">Fintech Founders Dinner</a></h3>
+                    <p class="t-sm t-2" style="margin-top:3px">Hosted by Ledger Collective · 32 going · 8 seats left</p>
+                  </div>
+                  <span class="fit fit-lg" style="--pct:94"><span class="ring"></span>94 fit</span>
+                </div>
+
+                <!-- Pattern A1/A2 — one citation per claim, hover for evidence -->
+                <div class="callout mt-4" style="background:var(--ai-bg);border-color:var(--ai-border)">
+                  <svg class="ai-mark" viewBox="0 0 16 16" fill="currentColor" style="margin-top:3px"><path d="M8 0l1.6 4.5L14 6l-4.4 1.5L8 12 6.4 7.5 2 6l4.4-1.5z"/></svg>
+                  <div>
+                    <p class="t-sm">
+                      You'd meet <strong>4 people building payments infrastructure at seed stage</strong><button class="cite" type="button">1<span class="cite-pop"><span class="src">Guest list · 32 confirmed</span><span class="snip">4 confirmed guests list their company stage as <mark>Seed</mark> and their category as <mark>payments infrastructure</mark>: Ana Ferreira (Ribbon), Deepak Shah (Cadence Pay), Tomás Vidal (Loop), Nnamdi Eze (Settle).</span><a class="jump" href="#">Open guest list →</a></span></button>
+                      — your last three events were payments-focused<button class="cite" type="button">2<span class="cite-pop"><span class="src">Your history · 7 events</span><span class="snip">You attended <mark>Stripe Sessions NYC</mark> (May), <mark>Payments Infra Dinner</mark> (Jul) and <mark>Open Banking Breakfast</mark> (Sep). All three tagged <mark>payments</mark>.</span><a class="jump" href="#">See your history →</a></span></button>
+                      and two people you've met before are confirmed<button class="cite" type="button">3<span class="cite-pop"><span class="src">Mutual network</span><span class="snip">You and <mark>Ana Ferreira</mark> both attended Payments Infra Dinner (Jul 2026). You and <mark>Deepak Shah</mark> are both members of the Ledger Collective calendar.</span><a class="jump" href="#">View connections →</a></span></button>.
+                    </p>
+                    <div class="row between mt-4 wrap gap-2">
+                      <span class="confidence" data-level="high"><span class="bars"><i></i><i></i><i></i></span> High confidence · 3 independent signals</span>
+                      <div class="feedback">
+                        <button type="button" data-fb="Noted — we'll weight payments events higher.">Good match</button>
+                        <button type="button" data-fb="Noted — we'll stop surfacing payments dinners.">Not for me</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row between mt-4 wrap gap-4">
+                  <div class="row gap-2">
+                    <div class="avatar-stack">
+                      <span class="avatar avatar-sm av-1">AF</span><span class="avatar avatar-sm av-2">DS</span>
+                      <span class="avatar avatar-sm av-3">TV</span><span class="avatar avatar-sm av-4">NE</span>
+                      <span class="avatar avatar-sm more">+28</span>
+                    </div>
+                    <span class="t-xs t-2">Ana, Deepak and 30 others</span>
+                  </div>
+                  <div class="row gap-2">
+                    <span class="t-sm" style="font-weight:600">$85</span>
+                    <a class="btn btn-primary btn-sm" href="event.html">View event</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- --- Result 2 -------------------------------------------------- -->
+        <article class="card">
+          <div class="card-body">
+            <div class="row-t gap-4">
+              <div class="hero-art art-3 art-thumb" style="width:150px;flex:none;font-size:.95rem;padding:var(--s-3)">Design<br>Systems</div>
+              <div class="grow">
+                <div class="row between gap-4">
+                  <div>
+                    <div class="row gap-2 t-xs t-2"><span>Tue, Oct 28 · 6:30 PM</span><span class="dot-sep"></span><span>Williamsburg, Brooklyn</span></div>
+                    <h3 class="h3 mt-2"><a href="event.html">Design Systems Night</a></h3>
+                    <p class="t-sm t-2" style="margin-top:3px">Hosted by Figma NYC · 118 going · Waitlist open</p>
+                  </div>
+                  <span class="fit fit-lg" style="--pct:81"><span class="ring"></span>81 fit</span>
+                </div>
+                <div class="callout mt-4" style="background:var(--ai-bg);border-color:var(--ai-border)">
+                  <svg class="ai-mark" viewBox="0 0 16 16" fill="currentColor" style="margin-top:3px"><path d="M8 0l1.6 4.5L14 6l-4.4 1.5L8 12 6.4 7.5 2 6l4.4-1.5z"/></svg>
+                  <div>
+                    <p class="t-sm">
+                      Strong overlap with your design-tooling interest<button class="cite" type="button">1<span class="cite-pop"><span class="src">Your profile</span><span class="snip">Your stated focus areas include <mark>design systems</mark> and <mark>product tooling</mark>. You starred 4 design-systems events in the last 90 days.</span><a class="jump" href="#">Edit your profile →</a></span></button>,
+                      but you'd be joining a <strong>mostly IC-level room</strong><button class="cite" type="button">2<span class="cite-pop"><span class="src">Guest list composition</span><span class="snip">Of 118 confirmed, <mark>74%</mark> list IC roles (designer, engineer). Founders and heads-of make up <mark>9%</mark> — below the threshold you've engaged with historically.</span><a class="jump" href="#">See composition →</a></span></button> —
+                      lighter on the founder conversations you usually seek out.
+                    </p>
+                    <div class="row between mt-4 wrap gap-2">
+                      <span class="confidence" data-level="medium"><span class="bars"><i></i><i></i><i></i></span> Medium · 2 signals, 1 indirect</span>
+                      <div class="feedback">
+                        <button type="button" data-fb="Noted.">Good match</button>
+                        <button type="button" data-fb="Noted.">Not for me</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="row between mt-4 wrap gap-4">
+                  <div class="row gap-2">
+                    <div class="avatar-stack">
+                      <span class="avatar avatar-sm av-5">JK</span><span class="avatar avatar-sm av-6">PL</span>
+                      <span class="avatar avatar-sm av-7">RM</span><span class="avatar avatar-sm more">+115</span>
+                    </div>
+                    <span class="t-xs t-2">3 people you've met</span>
+                  </div>
+                  <div class="row gap-2">
+                    <span class="pill pill-ok">Free</span>
+                    <a class="btn btn-outline btn-sm" href="event.html">Join waitlist</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- --- Result 3 -------------------------------------------------- -->
+        <article class="card">
+          <div class="card-body">
+            <div class="row-t gap-4">
+              <div class="hero-art art-6 art-thumb" style="width:150px;flex:none;font-size:.95rem;padding:var(--s-3)">Operators<br>Breakfast</div>
+              <div class="grow">
+                <div class="row between gap-4">
+                  <div>
+                    <div class="row gap-2 t-xs t-2"><span>Wed, Nov 4 · 8:30 AM</span><span class="dot-sep"></span><span>Flatiron, New York</span></div>
+                    <h3 class="h3 mt-2"><a href="event.html">Series A Operators Breakfast</a></h3>
+                    <p class="t-sm t-2" style="margin-top:3px">Hosted by Compound · 24 going · Approval required</p>
+                  </div>
+                  <span class="fit fit-lg" style="--pct:76"><span class="ring"></span>76 fit</span>
+                </div>
+                <div class="callout mt-4" style="background:var(--ai-bg);border-color:var(--ai-border)">
+                  <svg class="ai-mark" viewBox="0 0 16 16" fill="currentColor" style="margin-top:3px"><path d="M8 0l1.6 4.5L14 6l-4.4 1.5L8 12 6.4 7.5 2 6l4.4-1.5z"/></svg>
+                  <div>
+                    <p class="t-sm">
+                      Room skews one stage ahead of you<button class="cite" type="button">1<span class="cite-pop"><span class="src">Guest list composition</span><span class="snip">18 of 24 confirmed guests are at <mark>Series A or later</mark>. Your profile lists <mark>Seed</mark>. Historically you rate "one stage ahead" rooms highly (4 of 5 past events).</span><a class="jump" href="#">See composition →</a></span></button> —
+                      useful if you're fundraising, noisy if you're not.
+                    </p>
+                    <div class="row between mt-4 wrap gap-2">
+                      <span class="confidence" data-level="medium"><span class="bars"><i></i><i></i><i></i></span> Medium · depends on your intent</span>
+                      <div class="feedback">
+                        <button type="button" data-fb="Got it — weighting fundraising rooms up.">I'm raising</button>
+                        <button type="button" data-fb="Got it — weighting fundraising rooms down.">Not raising</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="row between mt-4 wrap gap-4">
+                  <span class="t-xs t-2">24 going · 6 seats left</span>
+                  <div class="row gap-2">
+                    <span class="t-sm" style="font-weight:600">$40</span>
+                    <a class="btn btn-outline btn-sm" href="event.html">Request to join</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- --- Result 4 — pattern A7, the product refuses to claim -------- -->
+        <article class="card">
+          <div class="card-body">
+            <div class="row-t gap-4">
+              <div class="hero-art art-4 art-thumb" style="width:150px;flex:none;font-size:.95rem;padding:var(--s-3)">Winter<br>Summit</div>
+              <div class="grow">
+                <div class="row between gap-4">
+                  <div>
+                    <div class="row gap-2 t-xs t-2"><span>Tue, Dec 2 · 9:00 AM</span><span class="dot-sep"></span><span>Jersey City, NJ</span></div>
+                    <h3 class="h3 mt-2"><a href="event.html">Winter Product Summit</a></h3>
+                    <p class="t-sm t-2" style="margin-top:3px">Hosted by Northstar Events · 1,200 capacity</p>
+                  </div>
+                  <span class="pill">No fit score</span>
+                </div>
+                <div class="unverified mt-4">
+                  <span style="font-size:14px;line-height:1">⊘</span>
+                  <div>
+                    <p style="font-weight:580;color:var(--text)">Convene can't score this room.</p>
+                    <p class="mt-2">The organizer has hidden the guest list, so there's nothing to match against.
+                      We won't guess a fit score from the event description alone — that would be a number with
+                      nothing behind it.</p>
+                    <p class="mt-2 t-3">You can still browse it like any other listing.</p>
+                  </div>
+                </div>
+                <div class="row between mt-4 wrap gap-4">
+                  <span class="t-xs t-3">Guest list hidden by organizer</span>
+                  <div class="row gap-2">
+                    <span class="t-sm" style="font-weight:600">$295</span>
+                    <a class="btn btn-outline btn-sm" href="event.html">View event</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- ===== Right rail =============================================== -->
+    <div class="col gap-4 sticky-col">
+
+      <div class="card">
+        <div class="card-head"><h3 class="h3">Your match profile</h3><a class="t-xs" href="#" style="color:var(--accent-text);font-weight:600">Edit</a></div>
+        <div class="card-body col gap-4">
+          <p class="t-sm t-2">What Convene matches you on. Everything here is editable, and every fit
+            score above traces back to one of these lines.</p>
+          <div class="col gap-2">
+            <div class="row between t-sm"><span class="t-2">Working on</span><span style="font-weight:560">Payments infra</span></div>
+            <div class="row between t-sm"><span class="t-2">Stage</span><span style="font-weight:560">Seed</span></div>
+            <div class="row between t-sm"><span class="t-2">Looking for</span><span style="font-weight:560">Design partners</span></div>
+            <div class="row between t-sm"><span class="t-2">Avoiding</span><span style="font-weight:560">Large conferences</span></div>
+          </div>
+          <hr class="hr" style="margin:0">
+          <div>
+            <div class="row between t-xs t-2" style="margin-bottom:6px"><span>Profile strength</span><span style="font-weight:600">4 of 6 signals</span></div>
+            <div class="meter"><span class="fill" style="width:67%"></span></div>
+            <p class="t-xs t-3 mt-2">Connect your calendar to add 2 more signals and sharpen low-confidence matches.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3 class="h3">People you keep missing</h3></div>
+        <div class="card-body col gap-3">
+          <p class="t-sm t-2">Appeared on 3+ guest lists you didn't attend.</p>
+          <div class="match">
+            <span class="avatar av-2">DS</span>
+            <div class="grow">
+              <p class="name">Deepak Shah</p>
+              <p class="role">Founder, Cadence Pay · Seed</p>
+              <p class="why">On 4 guest lists you skipped<button class="cite" type="button">1<span class="cite-pop"><span class="src">Overlap history</span><span class="snip">Deepak was confirmed at <mark>Payments Infra Dinner</mark>, <mark>Open Banking Breakfast</mark>, <mark>Ledger Drinks</mark> and <mark>Stripe Sessions NYC</mark>. You registered for 1 and attended 0.</span><a class="jump" href="#">See overlaps →</a></span></button></p>
+            </div>
+          </div>
+          <div class="match">
+            <span class="avatar av-7">LC</span>
+            <div class="grow">
+              <p class="name">Lena Cho</p>
+              <p class="role">Head of Risk, Northwind</p>
+              <p class="why">3 shared guest lists, never met<button class="cite" type="button">1<span class="cite-pop"><span class="src">Overlap history</span><span class="snip">You and Lena were both confirmed at <mark>3 events</mark> in 2026. Neither checked in at the same time window.</span><a class="jump" href="#">See overlaps →</a></span></button></p>
+            </div>
+          </div>
+        </div>
+        <div class="card-foot">
+          <span class="t-xs t-3">Based on public guest lists only</span>
+          <a class="t-xs" href="audience.html" style="color:var(--accent-text);font-weight:600">See all →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

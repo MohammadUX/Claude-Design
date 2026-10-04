@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registration · Convene</title>
+<meta name="description" content="Ticket tiers, capacity, approval rules and who pays the fees.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/patterns.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234B2FE8'/><text x='16' y='23' font-family='Georgia,serif' font-size='19' fill='white' text-anchor='middle'>C</text></svg>">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">C</span>
+    <span class="brand-name">Convene</span>
+  </a>
+
+  <nav class="nav-group" aria-label="Console">
+    <p class="eyebrow nav-label">Console</p>
+    <a class="nav-item" href="dashboard.html"><span class="ico">◧</span> Home</a>
+    <a class="nav-item" href="audience.html"><span class="ico">◕</span> Audience <span class="count">1,284</span></a>
+    <a class="nav-item" href="money.html"><span class="ico">◈</span> Money <span class="count">3</span></a>
+    <a class="nav-item" href="coupons.html"><span class="ico">◇</span> Promotions</a>
+  </nav>
+
+  <nav class="nav-group" aria-label="Events">
+    <p class="eyebrow nav-label">Events</p>
+    <a class="nav-item" href="create.html"><span class="ico">＋</span> Create event</a>
+    <a class="nav-item" href="tickets.html" aria-current="page"><span class="ico">●</span> Fintech Founders Dinner</a>
+    <a class="nav-item" href="tickets.html"><span class="ico" style="opacity:.4">●</span> Design Systems Night</a>
+    <a class="nav-item" href="tickets.html"><span class="ico" style="opacity:.4">●</span> Q4 Portfolio Review</a>
+  </nav>
+
+  <div style="margin-top:auto" class="nav-group">
+    <p class="eyebrow nav-label">Attendee view</p>
+    <a class="nav-item" href="discover.html"><span class="ico">◎</span> Discover</a>
+    <div class="row between" style="padding:var(--s-2) var(--s-3);margin-top:var(--s-2)">
+      <div class="row gap-2" style="min-width:0">
+        <span class="avatar avatar-sm av-1">MR</span>
+        <span class="t-xs truncate" style="font-weight:560">Maya Rahman</span>
+      </div>
+      <button class="btn btn-ghost btn-icon" data-theme-toggle aria-pressed="false" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="theme-icon">☀</span></button>
+    </div>
+  </div>
+</aside>
+<div class="main">
+  <header class="topbar">
+    <nav class="crumbs">
+      <a href="dashboard.html">Ledger Collective</a><span class="sep">/</span>
+      <a href="tickets.html">Fintech Founders Dinner</a><span class="sep">/</span><strong>Registration</strong>
+    </nav>
+    <div class="grow"></div>
+    <a class="btn btn-outline btn-sm" href="event.html">Event page ↗</a>
+    <button class="btn btn-primary btn-sm" data-toast="Changes saved.">Save changes</button>
+  </header>
+
+  <div class="content">
+    <nav class="tabs" aria-label="Event sections">
+      <a class="tab" href="guests.html">Guests</a>
+      <a class="tab" href="tickets.html" aria-current="page">Registration</a>
+      <a class="tab" href="coupons.html">Promotions</a>
+      <a class="tab" href="audience.html">Insights</a>
+    </nav>
+
+    <div class="page-head">
+      <div>
+        <h1 class="h1">Registration</h1>
+        <p>Approval, sales window and capacity live on each ticket — so one event can mix a free RSVP, a paid seat and an invite-only tier.</p>
+      </div>
+    </div>
+
+    <!-- ===== Status row =============================================== -->
+    <div class="grid grid-3">
+      <div class="card card-pad row between">
+        <div><p class="t-xs t-2">Registration</p><p style="font-weight:620;color:var(--ok-text)">Open</p></div>
+        <label class="switch"><input type="checkbox" checked><span class="track"></span></label>
+      </div>
+      <div class="card card-pad row between">
+        <div><p class="t-xs t-2">Capacity</p><p style="font-weight:620">40 · waitlist on</p></div>
+        <button class="btn btn-ghost btn-sm" data-toast="Capacity editor opened.">Edit</button>
+      </div>
+      <div class="card card-pad row between">
+        <div><p class="t-xs t-2">Approval</p><p style="font-weight:620">Required on all tiers</p></div>
+        <button class="btn btn-ghost btn-sm" data-toast="Approval settings opened.">Edit</button>
+      </div>
+    </div>
+
+    <!-- ===== Tickets ================================================== -->
+    <section class="section">
+      <div class="section-head">
+        <div><h2 class="h2">Tickets</h2><p>Drag to reorder how guests see them.</p></div>
+        <button class="btn btn-outline btn-sm" data-open-target="newtier">＋ New ticket type</button>
+      </div>
+
+      <div class="col gap-3">
+        <div class="card card-pad row gap-5">
+          <span class="t-3" style="cursor:grab">⠿</span>
+          <div class="grow">
+            <div class="row gap-2 wrap">
+              <p style="font-weight:620">Seat at the table</p>
+              <span class="pill pill-ok pill-dot">On sale</span>
+              <span class="pill pill-warn">Approval</span>
+            </div>
+            <p class="t-xs t-2" style="margin-top:3px">Sales close 21 Oct, 6:00 PM · max 2 per person</p>
+          </div>
+          <div style="text-align:right">
+            <p style="font-weight:620" class="num">$85.00</p>
+            <p class="t-xs t-2 num">24 sold · $2,040</p>
+          </div>
+          <div class="meter" style="width:80px;align-self:center"><span class="fill" style="width:80%"></span></div>
+          <button class="btn btn-ghost btn-sm" data-toast="Ticket editor opened.">Edit</button>
+        </div>
+
+        <div class="card card-pad row gap-5">
+          <span class="t-3" style="cursor:grab">⠿</span>
+          <div class="grow">
+            <div class="row gap-2 wrap">
+              <p style="font-weight:620">Founder's table</p>
+              <span class="pill pill-ok pill-dot">On sale</span>
+              <span class="pill pill-warn">Approval</span>
+              <span class="pill">12 max</span>
+            </div>
+            <p class="t-xs t-2" style="margin-top:3px">Seated with a host · max 1 per person</p>
+          </div>
+          <div style="text-align:right">
+            <p style="font-weight:620" class="num">$140.00</p>
+            <p class="t-xs t-2 num">8 sold · $1,120</p>
+          </div>
+          <div class="meter" style="width:80px;align-self:center"><span class="fill-warn" style="width:67%"></span></div>
+          <button class="btn btn-ghost btn-sm" data-toast="Ticket editor opened.">Edit</button>
+        </div>
+
+        <div class="card card-pad row gap-5" style="opacity:.72">
+          <span class="t-3" style="cursor:grab">⠿</span>
+          <div class="grow">
+            <div class="row gap-2 wrap">
+              <p style="font-weight:620">Community rate</p>
+              <span class="pill">Code required</span>
+            </div>
+            <p class="t-xs t-2" style="margin-top:3px">Unlocks with <span class="code">COMMUNITY</span> · hidden from the public page</p>
+          </div>
+          <div style="text-align:right">
+            <p style="font-weight:620" class="num">$35.00</p>
+            <p class="t-xs t-2 num">0 sold</p>
+          </div>
+          <div class="meter" style="width:80px;align-self:center"><span class="fill-mute" style="width:0%"></span></div>
+          <button class="btn btn-ghost btn-sm" data-toast="Ticket editor opened.">Edit</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Fees — the money decision ================================= -->
+    <section class="section" data-order data-discount-pct="0" data-absorb="false">
+      <!-- Hidden tier drives the live preview -->
+      <div data-tier data-price="85" data-qty="1" data-max="1" hidden></div>
+
+      <div class="section-head">
+        <div><h2 class="h2">Fees</h2><p>You decide whether the guest sees $85 or $92.01. Both are honest — only one is legible.</p></div>
+      </div>
+
+      <div class="split">
+        <div class="card card-body col gap-5">
+          <label class="choice" style="align-items:center">
+            <input type="checkbox" data-absorb-toggle style="display:none">
+            <span class="track" style="display:none"></span>
+            <div class="grow">
+              <p style="font-weight:600">Pass fees on to guests</p>
+              <p class="t-xs t-2">Guest pays face value plus fees. You keep the full ticket price.</p>
+            </div>
+            <label class="switch"><input type="checkbox" data-absorb-toggle><span class="track"></span></label>
+          </label>
+
+          <div class="callout">
+            <span>◈</span>
+            <div>
+              <strong>Convene takes 5%.</strong> Stripe takes 2.9% + $0.30. Sales tax is calculated
+              per jurisdiction and remitted for you. Payouts land next business day.
+            </div>
+          </div>
+
+          <hr class="hr" style="margin:0">
+
+          <div class="col gap-3">
+            <p class="t-sm" style="font-weight:600">Refund policy</p>
+            <div data-select-group class="col gap-2">
+              <div class="choice" data-selectable data-selected="true">
+                <span class="dot"></span>
+                <div><p class="t-sm" style="font-weight:560">Full refund up to 48 hours before</p>
+                  <p class="t-xs t-2">After that, guests can transfer their seat free of charge.</p></div>
+              </div>
+              <div class="choice" data-selectable data-selected="false">
+                <span class="dot"></span>
+                <div><p class="t-sm" style="font-weight:560">No refunds, transfers only</p>
+                  <p class="t-xs t-2">Lower no-show rate, higher support load.</p></div>
+              </div>
+              <div class="choice" data-selectable data-selected="false">
+                <span class="dot"></span>
+                <div><p class="t-sm" style="font-weight:560">Refund any time before the event</p>
+                  <p class="t-xs t-2">Most forgiving. Expect 8–12% late cancellations.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card sticky-col">
+          <div class="card-head"><h3 class="h3">What your guest pays</h3><span class="pill">Live</span></div>
+          <div class="card-body">
+            <div class="fees" data-order-filled>
+              <div class="fee-line"><span class="lbl">Seat at the table</span><span class="amt" data-f-subtotal>$85.00</span></div>
+              <div class="fee-line" data-discount-row hidden><span class="lbl">Discount</span><span class="amt" data-f-discount>−$0.00</span></div>
+              <div class="fee-line"><span class="lbl">Platform fee <span class="info-i" title="Convene 5%">i</span></span><span class="amt" data-f-platform>$4.25</span></div>
+              <div class="fee-line"><span class="lbl">Card processing <span class="info-i" title="Stripe 2.9% + $0.30">i</span></span><span class="amt" data-f-processor>$2.77</span></div>
+              <div class="fee-line"><span class="lbl">Sales tax <span class="info-i" title="NY 8.875%">i</span></span><span class="amt" data-f-tax>$8.16</span></div>
+              <div class="fee-line total"><span class="lbl">Guest pays</span><span class="amt" data-f-total>$100.18</span></div>
+            </div>
+            <div class="callout callout-money mt-4">
+              <span>↓</span>
+              <div>You receive <strong class="num">$85.00</strong> per seat, paid out the next business day.</div>
+            </div>
+            <p class="t-xs t-3 mt-4">Flip the switch to absorb fees and this becomes a clean $85.00 —
+              you receive $77.98.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== AI tier suggestion ======================================== -->
+    <section class="section">
+      <article class="ai-card">
+        <div class="ai-card-head">
+          <span class="ai-label">
+            <svg class="ai-mark" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l1.6 4.5L14 6l-4.4 1.5L8 12 6.4 7.5 2 6l4.4-1.5z"/></svg>
+            Suggested tier
+          </span>
+          <span class="staged-badge">Staged</span>
+        </div>
+        <div class="ai-card-body col gap-3">
+          <p>
+            Your Founder's table sold out in <strong>under 40 hours</strong> at the last two dinners<button class="cite" type="button">1<span class="cite-pop"><span class="src">Past events · 2 comparable</span><span class="snip">Founders Dinner (Jun): 12 seats sold in <mark>31 hours</mark>. Founders Dinner (Mar): <mark>38 hours</mark>. Both at $140.</span><a class="jump" href="#">Compare →</a></span></button>,
+            and it's 67% gone here with 18 days left. That's a tier priced below what the room will bear.
+          </p>
+          <dl class="payload">
+            <dt>Action</dt><dd>Add a ticket type</dd>
+            <dt>Target</dt><dd>New tier, 6 seats, released 15 Oct</dd>
+            <dt>Content</dt><dd>"Host's table" · $190 · 1 per person</dd>
+            <dt>Impact</dt><dd>+$1,140 if it clears, no change to existing buyers</dd>
+          </dl>
+          <div class="blast">
+            <div class="unit"><b>6</b><span>new seats</span></div>
+            <div class="unit"><b>+$1,140</b><span>est. gross</span></div>
+            <div class="unit"><b>40 → 46</b><span>capacity change</span></div>
+          </div>
+          <span class="confidence" data-level="medium"><span class="bars"><i></i><i></i><i></i></span> Medium · 2 comparable events only</span>
+          <p class="t-xs t-3">Raising capacity changes your room, not just your revenue. Six more seats
+            takes founders to 66% unless you fill them from another segment.</p>
+        </div>
+        <div class="ai-card-foot">
+          <button class="btn btn-primary btn-sm" data-approve="Host's table created — 6 seats, $190.">Create tier</button>
+          <button class="btn btn-outline btn-sm" data-toast="Opening the tier editor…">Edit first</button>
+          <button class="btn btn-ghost btn-sm" data-discard>Dismiss</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===== Registration questions =================================== -->
+    <section class="section">
+      <div class="section-head">
+        <div><h2 class="h2">Registration questions</h2><p>These answers are what Convene matches on — and what seats people at the right table.</p></div>
+        <button class="btn btn-outline btn-sm" data-toast="Question added.">＋ Add question</button>
+      </div>
+      <div class="card list">
+        <div class="list-row">
+          <span class="t-3" style="cursor:grab">⠿</span>
+          <div class="grow"><p class="t-sm" style="font-weight:560">Company and role</p><p class="t-xs t-2">Short text · shown on name card</p></div>
+          <span class="pill pill-bad">Required</span>
+          <button class="btn btn-ghost btn-sm" data-toast="Editing.">Edit</button>
+        </div>
+        <div class="list-row">
+          <span class="t-3" style="cursor:grab">⠿</span>
+          <div class="grow">
+            <p class="t-sm" style="font-weight:560">What are you working on right now?</p>
+            <p class="t-xs t-2">Long text · <span style="color:var(--accent-text);font-weight:560">used for matching and table seating</span></p>
+          </div>
+          <span class="pill pill-bad">Required</span>
+          <button class="btn btn-ghost btn-sm" data-toast="Editing.">Edit</button>
+        </div>
+        <div class="list-row">
+          <span class="t-3" style="cursor:grab">⠿</span>
+          <div class="grow"><p class="t-sm" style="font-weight:560">Are you raising in the next 6 months?</p><p class="t-xs t-2">Yes / No · private to hosts</p></div>
+          <span class="pill">Optional</span>
+          <button class="btn btn-ghost btn-sm" data-toast="Editing.">Edit</button>
+        </div>
+        <div class="list-row">
+          <span class="t-3" style="cursor:grab">⠿</span>
+          <div class="grow"><p class="t-sm" style="font-weight:560">Dietary requirements</p><p class="t-xs t-2">Single select · 6 options</p></div>
+          <span class="pill pill-bad">Required</span>
+          <button class="btn btn-ghost btn-sm" data-toast="Editing.">Edit</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Registration emails ====================================== -->
+    <section class="section">
+      <div class="section-head">
+        <div><h2 class="h2">Registration emails</h2><p>Sent automatically as a guest moves through approval.</p></div>
+      </div>
+      <div class="grid grid-3">
+        <button class="card card-pad col gap-2" style="text-align:left;cursor:pointer" data-open-target="emailer">
+          <span class="led-type led-fee">◷</span>
+          <p class="t-sm" style="font-weight:600">Pending approval</p>
+          <p class="t-xs t-2">Sent on request. 14 sent this week.</p>
+        </button>
+        <button class="card card-pad col gap-2" style="text-align:left;cursor:pointer" data-open-target="emailer">
+          <span class="led-type led-sale">✓</span>
+          <p class="t-sm" style="font-weight:600">Approved — you're going</p>
+          <p class="t-xs t-2">Includes the ticket and venue details. 32 sent.</p>
+        </button>
+        <button class="card card-pad col gap-2" style="text-align:left;cursor:pointer" data-open-target="emailer">
+          <span class="led-type led-refund">✕</span>
+          <p class="t-sm" style="font-weight:600">Declined</p>
+          <p class="t-xs t-2">Card hold released automatically. 7 sent.</p>
+        </button>
+      </div>
+    </section>
+  </div>
+</div>
+</div>
+
+<!-- ===== Email drawer (Luma's in-context edit pattern) ================ -->
+<div class="scrim" data-scrim-for="emailer"></div>
+<aside class="drawer" id="emailer" role="dialog" aria-modal="true" aria-label="Edit email">
+  <div class="drawer-head">
+    <div><h2 class="h2">Approved — you're going</h2><p class="t-sm t-2">Sent the moment you approve a guest.</p></div>
+    <button class="btn btn-ghost btn-icon" data-close="emailer" aria-label="Close">✕</button>
+  </div>
+  <div class="drawer-body col gap-5">
+    <div class="field"><label for="sub">Subject</label><input class="input" id="sub" value="You're in — Fintech Founders Dinner, 22 Oct"></div>
+    <div class="field">
+      <label for="bod">Body</label>
+      <textarea class="textarea" id="bod" rows="8">Hi {{first_name}},
+
+You're confirmed for Thursday. We've seated you at {{table_name}} — the theme is {{table_theme}}.
+
+Doors at 7:00, dinner at 7:45, hard stop at 10:00. Your ticket is attached.
+
+Rina</textarea>
+      <p class="hint">Type <span class="code">{{</span> to insert a variable.</p>
+    </div>
+    <div class="callout">
+      <span>◈</span>
+      <div><strong>{{table_name}} and {{table_theme}}</strong> are filled from the seating plan, so
+        guests know who they're sitting with before they arrive.</div>
+    </div>
+  </div>
+  <div class="drawer-foot">
+    <button class="btn btn-outline" data-toast="Preview sent to maya@tideline.co">Send preview</button>
+    <button class="btn btn-primary grow" data-close="emailer" data-toast="Email updated.">Update email</button>
+  </div>
+</aside>
+
+<!-- ===== New tier modal ============================================== -->
+<div class="scrim" data-scrim-for="newtier"></div>
+<div class="modal" id="newtier" role="dialog" aria-modal="true" aria-label="New ticket type">
+  <div class="card-head">
+    <h2 class="h2">New ticket type</h2>
+    <button class="btn btn-ghost btn-icon" data-close="newtier" aria-label="Close">✕</button>
+  </div>
+  <div class="card-body col gap-5">
+    <div class="field"><label for="tn">Name</label><input class="input" id="tn" placeholder="e.g. Host's table"></div>
+    <div class="grid grid-2">
+      <div class="field"><label for="tp">Price</label>
+        <div class="input-group"><span class="input-prefix">$</span><input class="input mono" id="tp" placeholder="0.00"></div>
+      </div>
+      <div class="field"><label for="tq">Quantity</label><input class="input num" id="tq" placeholder="40"></div>
+    </div>
+    <div class="grid grid-2">
+      <div class="field"><label for="ts">Sales open</label><input class="input" id="ts" type="date"></div>
+      <div class="field"><label for="te">Sales close</label><input class="input" id="te" type="date"></div>
+    </div>
+    <div class="col gap-3">
+      <label class="switch"><input type="checkbox" checked><span class="track"></span><span class="t-sm">Require approval</span></label>
+      <label class="switch"><input type="checkbox"><span class="track"></span><span class="t-sm">Hidden — unlock with a code</span></label>
+      <label class="switch"><input type="checkbox" checked><span class="track"></span><span class="t-sm">Count toward event capacity</span></label>
+    </div>
+  </div>
+  <div class="card-foot">
+    <button class="btn btn-ghost" data-close="newtier">Cancel</button>
+    <button class="btn btn-primary" data-close="newtier" data-toast="Ticket type created.">Create ticket</button>
+  </div>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

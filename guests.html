@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guests · Convene</title>
+<meta name="description" content="Approve by fit, not by who refreshed fastest.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/patterns.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234B2FE8'/><text x='16' y='23' font-family='Georgia,serif' font-size='19' fill='white' text-anchor='middle'>C</text></svg>">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">C</span>
+    <span class="brand-name">Convene</span>
+  </a>
+
+  <nav class="nav-group" aria-label="Console">
+    <p class="eyebrow nav-label">Console</p>
+    <a class="nav-item" href="dashboard.html"><span class="ico">◧</span> Home</a>
+    <a class="nav-item" href="audience.html"><span class="ico">◕</span> Audience <span class="count">1,284</span></a>
+    <a class="nav-item" href="money.html"><span class="ico">◈</span> Money <span class="count">3</span></a>
+    <a class="nav-item" href="coupons.html"><span class="ico">◇</span> Promotions</a>
+  </nav>
+
+  <nav class="nav-group" aria-label="Events">
+    <p class="eyebrow nav-label">Events</p>
+    <a class="nav-item" href="create.html"><span class="ico">＋</span> Create event</a>
+    <a class="nav-item" href="tickets.html" aria-current="page"><span class="ico">●</span> Fintech Founders Dinner</a>
+    <a class="nav-item" href="tickets.html"><span class="ico" style="opacity:.4">●</span> Design Systems Night</a>
+    <a class="nav-item" href="tickets.html"><span class="ico" style="opacity:.4">●</span> Q4 Portfolio Review</a>
+  </nav>
+
+  <div style="margin-top:auto" class="nav-group">
+    <p class="eyebrow nav-label">Attendee view</p>
+    <a class="nav-item" href="discover.html"><span class="ico">◎</span> Discover</a>
+    <div class="row between" style="padding:var(--s-2) var(--s-3);margin-top:var(--s-2)">
+      <div class="row gap-2" style="min-width:0">
+        <span class="avatar avatar-sm av-1">MR</span>
+        <span class="t-xs truncate" style="font-weight:560">Maya Rahman</span>
+      </div>
+      <button class="btn btn-ghost btn-icon" data-theme-toggle aria-pressed="false" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="theme-icon">☀</span></button>
+    </div>
+  </div>
+</aside>
+<div class="main">
+  <header class="topbar">
+    <nav class="crumbs">
+      <a href="dashboard.html">Ledger Collective</a><span class="sep">/</span>
+      <a href="tickets.html">Fintech Founders Dinner</a><span class="sep">/</span><strong>Guests</strong>
+    </nav>
+    <div class="grow"></div>
+    <a class="btn btn-outline btn-sm" href="event.html">Event page ↗</a>
+    <button class="btn btn-outline btn-sm" data-open-target="checkin">Check in guests</button>
+    <button class="btn btn-primary btn-sm" data-toast="Invite composer opened.">Invite guests</button>
+  </header>
+
+  <div class="content">
+    <nav class="tabs" aria-label="Event sections">
+      <a class="tab" href="guests.html" aria-current="page">Guests</a>
+      <a class="tab" href="tickets.html">Registration</a>
+      <a class="tab" href="coupons.html">Promotions</a>
+      <a class="tab" href="audience.html">Insights</a>
+    </nav>
+
+    <div class="page-head">
+      <div>
+        <h1 class="h1">Guests</h1>
+        <p>14 people want 8 seats. Convene ranks them by what they'd add to the room — you decide.</p>
+      </div>
+    </div>
+
+    <!-- ===== At a glance ============================================== -->
+    <div class="card card-body">
+      <div class="row between wrap gap-4" style="margin-bottom:var(--s-3)">
+        <div class="row gap-5 wrap">
+          <span class="t-sm"><strong class="num" style="font-size:1.1rem">32</strong> <span class="t-2">going</span></span>
+          <span class="t-sm"><strong class="num" style="font-size:1.1rem;color:var(--warn-text)">14</strong> <span class="t-2">pending approval</span></span>
+          <span class="t-sm"><strong class="num" style="font-size:1.1rem;color:var(--text-3)">7</strong> <span class="t-2">declined</span></span>
+        </div>
+        <span class="t-sm t-2">Capacity <strong class="num" style="color:var(--text)">40</strong></span>
+      </div>
+      <div class="meter meter-lg">
+        <span class="fill" style="width:80%"></span>
+        <span class="fill-warn" style="width:20%;opacity:.4"></span>
+      </div>
+      <p class="t-xs t-3 mt-2">32 confirmed · 8 seats left · 14 requests competing for them</p>
+    </div>
+
+    <!-- ===== Composition ============================================== -->
+    <section class="section">
+      <div class="section-head">
+        <div><h2 class="h2">Room composition</h2><p>What you have versus what this dinner needs.</p></div>
+      </div>
+      <div class="grid grid-2">
+        <div class="card card-body col gap-4">
+          <p class="eyebrow">Confirmed · 32 guests</p>
+          <div class="composition">
+            <span class="seg-1" style="width:63%">Founders 63%</span>
+            <span class="seg-3" style="width:19%">19%</span>
+            <span class="seg-4" style="width:18%">18%</span>
+          </div>
+          <div class="legend">
+            <span><i style="background:#6049F0"></i>Founders</span>
+            <span><i style="background:#B4791A"></i>Investors</span>
+            <span><i style="background:#107A4D"></i>Operators</span>
+            <span><i style="background:var(--border-strong)"></i>Risk &amp; fraud — <strong>0%</strong></span>
+          </div>
+        </div>
+        <div class="card card-body col gap-4" style="border-color:var(--warn-border)">
+          <p class="eyebrow" style="color:var(--warn-text)">Gap</p>
+          <p class="t-sm">
+            Your "fraud without friction" table seats six and has
+            <strong>no one who works on fraud</strong><button class="cite" type="button">1<span class="cite-pop"><span class="src">Guest list · 32 confirmed</span><span class="snip">Zero confirmed guests list <mark>risk</mark>, <mark>fraud</mark> or <mark>compliance</mark> as a focus area. Table 3 is themed "fraud without friction".</span><a class="jump" href="#">See table plan →</a></span></button>.
+            Your two highest-rated dinners both ran 15–20% risk operators<button class="cite" type="button">2<span class="cite-pop"><span class="src">Past events · post-event surveys</span><span class="snip">Founders Dinner (Mar) scored <mark>4.8/5</mark> with 18% risk operators. Founders Dinner (Jun) scored <mark>4.7/5</mark> with 15%. Events below 5% averaged <mark>3.9/5</mark>.</span><a class="jump" href="audience.html">Compare events →</a></span></button>.
+          </p>
+          <p class="t-sm t-2">Four of the 14 pending requests are risk operators. They're ranked 1, 2, 5 and 9 below.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Approval queue — the core idea =========================== -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="h2">Approval queue</h2>
+          <p>Luma and Eventbrite order this list by request time. Convene orders it by fit — and shows the evidence for every rank.</p>
+        </div>
+        <div class="segmented" data-toggle-group="single" data-on-change="Re-ordered.">
+          <button type="button" aria-pressed="true">Fit</button>
+          <button type="button" aria-pressed="false">Requested</button>
+          <button type="button" aria-pressed="false">Name</button>
+        </div>
+      </div>
+
+      <!-- Pattern B3 — confidence-based routing, threshold owned by the user -->
+      <div class="card card-body row between wrap gap-4" style="margin-bottom:var(--s-4);background:var(--ai-bg);border-color:var(--ai-border)">
+        <div class="row gap-3">
+          <svg class="ai-mark" viewBox="0 0 16 16" fill="currentColor" style="margin-top:3px"><path d="M8 0l1.6 4.5L14 6l-4.4 1.5L8 12 6.4 7.5 2 6l4.4-1.5z"/></svg>
+          <div>
+            <p class="t-sm" style="font-weight:600">Auto-approve above a fit score you set</p>
+            <p class="t-xs t-2">Currently off. Anything below your threshold still comes to you.</p>
+          </div>
+        </div>
+        <div class="row gap-4">
+          <div class="row gap-2">
+            <span class="t-xs t-2">Threshold</span>
+            <select class="select" style="width:auto;padding-right:28px"><option>90</option><option selected>Off</option><option>85</option><option>80</option></select>
+          </div>
+          <label class="switch"><input type="checkbox"><span class="track"></span></label>
+        </div>
+      </div>
+
+      <div class="card" id="queue">
+        <div class="card-head">
+          <label class="row gap-2 t-xs" style="font-weight:560">
+            <input type="checkbox" data-check-all="queue"> Select all
+          </label>
+          <span class="t-xs t-2">8 seats remaining</span>
+        </div>
+
+        <div class="list">
+
+          <!-- Rank 1 -->
+          <div class="list-row">
+            <input type="checkbox" data-check-item>
+            <span class="t-xs t-3 num" style="width:16px">1</span>
+            <span class="avatar av-7">LC</span>
+            <div class="grow">
+              <div class="row gap-2 wrap">
+                <p class="t-sm" style="font-weight:600">Lena Cho</p>
+                <span class="pill pill-acc">Risk &amp; fraud</span>
+                <span class="pill">Requested 6h ago</span>
+              </div>
+              <p class="t-xs t-2">Head of Risk, Northwind · Series B · New York</p>
+              <p class="t-xs t-2" style="margin-top:4px">
+                Fills your empty fraud table<button class="cite" type="button">1<span class="cite-pop"><span class="src">Registration answer</span><span class="snip">"What are you working on" → <mark>real-time fraud scoring without adding checkout latency</mark>. Exact match for the table 3 theme.</span><a class="jump" href="#">Read her answer →</a></span></button>,
+                and three confirmed guests have asked for exactly this<button class="cite" type="button">2<span class="cite-pop"><span class="src">Registration answers · 3 guests</span><span class="snip">Ana Ferreira, Nnamdi Eze and Priya Raman all listed <mark>fraud</mark> in "what do you want to talk about".</span><a class="jump" href="#">See the three →</a></span></button>.
+              </p>
+            </div>
+            <span class="fit" style="--pct:96"><span class="ring"></span>96</span>
+            <div class="row gap-2">
+              <button class="btn btn-primary btn-sm" data-toast="Lena Cho approved." data-undoable>Approve</button>
+              <button class="btn btn-ghost btn-sm" data-toast="Declined.">Decline</button>
+            </div>
+          </div>
+
+          <!-- Rank 2 -->
+          <div class="list-row">
+            <input type="checkbox" data-check-item>
+            <span class="t-xs t-3 num" style="width:16px">2</span>
+            <span class="avatar av-6">PR</span>
+            <div class="grow">
+              <div class="row gap-2 wrap">
+                <p class="t-sm" style="font-weight:600">Priya Raman</p>
+                <span class="pill pill-acc">Risk &amp; fraud</span>
+                <span class="pill">Requested 1d ago</span>
+              </div>
+              <p class="t-xs t-2">Staff Engineer, Stripe · New York</p>
+              <p class="t-xs t-2" style="margin-top:4px">
+                Second fraud seat, different angle<button class="cite" type="button">1<span class="cite-pop"><span class="src">Registration answer</span><span class="snip">"Working on" → <mark>chargeback representment automation</mark>. Complements Lena's pre-auth angle rather than duplicating it.</span><a class="jump" href="#">Read her answer →</a></span></button>.
+                Attended two of your dinners, rated both 5/5<button class="cite" type="button">2<span class="cite-pop"><span class="src">Your event history</span><span class="snip">Checked in at <mark>Founders Dinner (Mar)</mark> and <mark>Founders Dinner (Jun)</mark>. Post-event rating <mark>5/5</mark> both times.</span><a class="jump" href="audience.html">View member →</a></span></button>.
+              </p>
+            </div>
+            <span class="fit" style="--pct:93"><span class="ring"></span>93</span>
+            <div class="row gap-2">
+              <button class="btn btn-primary btn-sm" data-toast="Priya Raman approved." data-undoable>Approve</button>
+              <button class="btn btn-ghost btn-sm" data-toast="Declined.">Decline</button>
+            </div>
+          </div>
+
+          <!-- Rank 3 -->
+          <div class="list-row">
+            <input type="checkbox" data-check-item>
+            <span class="t-xs t-3 num" style="width:16px">3</span>
+            <span class="avatar av-2">MO</span>
+            <div class="grow">
+              <div class="row gap-2 wrap">
+                <p class="t-sm" style="font-weight:600">Marcus Obi</p>
+                <span class="pill">Investor</span>
+                <span class="pill">Requested 3d ago</span>
+              </div>
+              <p class="t-xs t-2">Partner, Thames Capital · London → NYC</p>
+              <p class="t-xs t-2" style="margin-top:4px">
+                Four confirmed founders are raising in the next quarter<button class="cite" type="button">1<span class="cite-pop"><span class="src">Registration answers · 4 guests</span><span class="snip">Four confirmed guests answered "yes" to <mark>raising in the next 6 months</mark>. Marcus leads seed and A cheques in payments.</span><a class="jump" href="#">See the four →</a></span></button>.
+                Investors sit at 19% — your sweet spot is 15–25%<button class="cite" type="button">2<span class="cite-pop"><span class="src">Past events</span><span class="snip">Dinners rated above 4.5 ran <mark>15–25%</mark> investors. Above 30%, founder ratings dropped to <mark>3.6</mark>.</span><a class="jump" href="#">Compare →</a></span></button>.
+              </p>
+            </div>
+            <span class="fit" style="--pct:88"><span class="ring"></span>88</span>
+            <div class="row gap-2">
+              <button class="btn btn-primary btn-sm" data-toast="Marcus Obi approved." data-undoable>Approve</button>
+              <button class="btn btn-ghost btn-sm" data-toast="Declined.">Decline</button>
+            </div>
+          </div>
+
+          <!-- Rank 4 — a cautionary one -->
+          <div class="list-row">
+            <input type="checkbox" data-check-item>
+            <span class="t-xs t-3 num" style="width:16px">4</span>
+            <span class="avatar av-5">GW</span>
+            <div class="grow">
+              <div class="row gap-2 wrap">
+                <p class="t-sm" style="font-weight:600">Greg Whitfield</p>
+                <span class="pill">Founder</span>
+                <span class="pill pill-warn">Requested first</span>
+              </div>
+              <p class="t-xs t-2">Founder, PayStack Clone · Pre-seed · Austin</p>
+              <p class="t-xs t-2" style="margin-top:4px">
+                First to request — 4 days ago — but the <strong>21st founder</strong> in a room already
+                63% founders<button class="cite" type="button">1<span class="cite-pop"><span class="src">Guest list composition</span><span class="snip">20 of 32 confirmed are founders. Adding Greg takes founders to <mark>64%</mark>, further from your 45–55% target band.</span><a class="jump" href="#">See composition →</a></span></button>.
+                No overlap with a themed table<button class="cite" type="button">2<span class="cite-pop"><span class="src">Registration answer</span><span class="snip">"Working on" → <mark>a payments startup</mark>. Too general to seat against reconciliation, fraud or enterprise tables.</span><a class="jump" href="#">Read answer →</a></span></button>.
+              </p>
+              <div class="unverified" style="margin-top:6px;padding:7px 10px">
+                <span>⊘</span>
+                <span>Under FIFO this request would have taken seat one. Convene's rank is a
+                  recommendation, not a rule — approve him if you disagree.</span>
+              </div>
+            </div>
+            <span class="fit" style="--pct:54"><span class="ring"></span>54</span>
+            <div class="row gap-2">
+              <button class="btn btn-outline btn-sm" data-toast="Greg Whitfield approved." data-undoable>Approve</button>
+              <button class="btn btn-ghost btn-sm" data-toast="Declined.">Decline</button>
+            </div>
+          </div>
+
+          <!-- Rank 5 -->
+          <div class="list-row">
+            <input type="checkbox" data-check-item>
+            <span class="t-xs t-3 num" style="width:16px">5</span>
+            <span class="avatar av-8">SA</span>
+            <div class="grow">
+              <div class="row gap-2 wrap">
+                <p class="t-sm" style="font-weight:600">Sofia Álvarez</p>
+                <span class="pill pill-acc">Risk &amp; fraud</span>
+                <span class="pill">Requested 2d ago</span>
+              </div>
+              <p class="t-xs t-2">Compliance Lead, Mercado Pago · Buenos Aires</p>
+              <p class="t-xs t-2" style="margin-top:4px">
+                Third fraud seat — fills table 3, but duplicates Priya's area<button class="cite" type="button">1<span class="cite-pop"><span class="src">Registration answers</span><span class="snip">Sofia and Priya both list <mark>chargeback</mark> workflows. Seating both leaves one fraud seat for a third perspective.</span><a class="jump" href="#">Compare answers →</a></span></button>.
+              </p>
+            </div>
+            <span class="fit" style="--pct:79"><span class="ring"></span>79</span>
+            <div class="row gap-2">
+              <button class="btn btn-outline btn-sm" data-toast="Sofia Álvarez approved." data-undoable>Approve</button>
+              <button class="btn btn-ghost btn-sm" data-toast="Declined.">Decline</button>
+            </div>
+          </div>
+
+          <div class="list-row" style="justify-content:center;padding:var(--s-4)">
+            <button class="btn btn-ghost btn-sm" data-toast="Showing all 14 requests.">Show 9 more requests</button>
+          </div>
+        </div>
+
+        <!-- Bulk bar -->
+        <div class="card-foot" data-bulk-bar hidden>
+          <span class="t-sm"><strong data-bulk-count>0</strong> selected</span>
+          <div class="row gap-2">
+            <button class="btn btn-ghost btn-sm" data-toast="Declined.">Decline</button>
+            <button class="btn btn-primary btn-sm" data-toast="Approved." data-undoable>Approve selected</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Confirmed guests ======================================== -->
+    <section class="section">
+      <div class="section-head">
+        <div><h2 class="h2">Confirmed · 32</h2></div>
+        <div class="row gap-2">
+          <input class="input" style="width:200px" placeholder="Search guests" aria-label="Search guests">
+          <button class="btn btn-outline btn-sm" data-toast="CSV exported.">Export</button>
+        </div>
+      </div>
+      <div class="card scrollx">
+        <table class="table table-flush">
+          <thead><tr>
+            <th>Guest</th><th>Segment</th><th>Ticket</th><th>Table</th><th>Checked in</th><th class="r">Paid</th>
+          </tr></thead>
+          <tbody>
+            <tr>
+              <td><div class="row gap-3"><span class="avatar avatar-sm av-1">AF</span><div><p style="font-weight:560">Ana Ferreira</p><p class="t-xs t-2">Ribbon · Seed</p></div></div></td>
+              <td><span class="pill">Founder</span></td><td>Founder's table</td><td>1 · Reconciliation</td>
+              <td><span class="pill">—</span></td><td class="r num">$140.00</td>
+            </tr>
+            <tr>
+              <td><div class="row gap-3"><span class="avatar avatar-sm av-2">DS</span><div><p style="font-weight:560">Deepak Shah</p><p class="t-xs t-2">Cadence Pay · Seed</p></div></div></td>
+              <td><span class="pill">Founder</span></td><td>Seat at the table</td><td>1 · Reconciliation</td>
+              <td><span class="pill">—</span></td><td class="r num">$85.00</td>
+            </tr>
+            <tr>
+              <td><div class="row gap-3"><span class="avatar avatar-sm av-3">TV</span><div><p style="font-weight:560">Tomás Vidal</p><p class="t-xs t-2">Loop · Series A</p></div></div></td>
+              <td><span class="pill">Founder</span></td><td>Founder's table</td><td>1 · Reconciliation</td>
+              <td><span class="pill">—</span></td><td class="r num">$140.00</td>
+            </tr>
+            <tr>
+              <td><div class="row gap-3"><span class="avatar avatar-sm av-4">NE</span><div><p style="font-weight:560">Nnamdi Eze</p><p class="t-xs t-2">Settle · Seed</p></div></div></td>
+              <td><span class="pill">Founder</span></td><td>Seat at the table</td><td>3 · Fraud</td>
+              <td><span class="pill">—</span></td><td class="r num">$85.00</td>
+            </tr>
+            <tr>
+              <td><div class="row gap-3"><span class="avatar avatar-sm av-6">JW</span><div><p style="font-weight:560">Jules Whitman</p><p class="t-xs t-2">Arbor Ventures</p></div></div></td>
+              <td><span class="pill">Investor</span></td><td>Seat at the table</td><td>2 · Enterprise</td>
+              <td><span class="pill">—</span></td><td class="r num"><span class="code code-ok">EARLYBIRD</span> $68.00</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="card-foot"><span class="t-xs t-2">Showing 5 of 32</span><button class="btn btn-ghost btn-sm" data-toast="Loading…">Show all</button></div>
+      </div>
+    </section>
+  </div>
+</div>
+</div>
+
+<!-- ===== Check-in drawer ============================================= -->
+<div class="scrim" data-scrim-for="checkin"></div>
+<aside class="drawer" id="checkin" role="dialog" aria-modal="true" aria-label="Check in guests">
+  <div class="drawer-head">
+    <div><h2 class="h2">Check in</h2><p class="t-sm t-2">Fintech Founders Dinner · 0 of 32 arrived</p></div>
+    <button class="btn btn-ghost btn-icon" data-close="checkin" aria-label="Close">✕</button>
+  </div>
+  <div class="drawer-body col gap-5">
+    <div class="card card-body col gap-4" style="align-items:center;text-align:center">
+      <div class="qr" role="img" aria-label="Scanner"></div>
+      <div>
+        <p style="font-weight:600">Scanning for ticket codes</p>
+        <p class="t-xs t-2">Point at a guest's QR, or search by name below.</p>
+      </div>
+    </div>
+    <input class="input" placeholder="Search by name or email" aria-label="Search guests">
+    <div class="col gap-2">
+      <div class="match between">
+        <div class="row gap-3"><span class="avatar av-1">AF</span><div><p class="name">Ana Ferreira</p><p class="role">Table 1 · Founder's table</p></div></div>
+        <button class="btn btn-primary btn-sm" data-toast="Ana Ferreira checked in." data-undoable>Check in</button>
+      </div>
+      <div class="match between">
+        <div class="row gap-3"><span class="avatar av-2">DS</span><div><p class="name">Deepak Shah</p><p class="role">Table 1 · Seat at the table</p></div></div>
+        <button class="btn btn-primary btn-sm" data-toast="Deepak Shah checked in." data-undoable>Check in</button>
+      </div>
+      <div class="match between">
+        <div class="row gap-3"><span class="avatar av-3">TV</span><div><p class="name">Tomás Vidal</p><p class="role">Table 1 · Founder's table</p></div></div>
+        <button class="btn btn-primary btn-sm" data-toast="Tomás Vidal checked in." data-undoable>Check in</button>
+      </div>
+    </div>
+    <div class="callout">
+      <span>◈</span>
+      <div><strong>Door sales are on.</strong> Two seats are held back for walk-ins at $95.
+        <a href="money.html" style="color:var(--accent-text);font-weight:600">Manage →</a></div>
+    </div>
+  </div>
+  <div class="drawer-foot">
+    <button class="btn btn-outline btn-block" data-close="checkin">Close</button>
+  </div>
+</aside>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Money · Convene</title>
+<meta name="description" content="Balance, payouts, refunds and disputes in one ledger.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/patterns.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234B2FE8'/><text x='16' y='23' font-family='Georgia,serif' font-size='19' fill='white' text-anchor='middle'>C</text></svg>">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">C</span>
+    <span class="brand-name">Convene</span>
+  </a>
+
+  <nav class="nav-group" aria-label="Console">
+    <p class="eyebrow nav-label">Console</p>
+    <a class="nav-item" href="dashboard.html"><span class="ico">◧</span> Home</a>
+    <a class="nav-item" href="audience.html"><span class="ico">◕</span> Audience <span class="count">1,284</span></a>
+    <a class="nav-item" href="money.html" aria-current="page"><span class="ico">◈</span> Money <span class="count">3</span></a>
+    <a class="nav-item" href="coupons.html"><span class="ico">◇</span> Promotions</a>
+  </nav>
+
+  <nav class="nav-group" aria-label="Events">
+    <p class="eyebrow nav-label">Events</p>
+    <a class="nav-item" href="create.html"><span class="ico">＋</span> Create event</a>
+    <a class="nav-item" href="tickets.html"><span class="ico">●</span> Fintech Founders Dinner</a>
+    <a class="nav-item" href="tickets.html"><span class="ico" style="opacity:.4">●</span> Design Systems Night</a>
+    <a class="nav-item" href="tickets.html"><span class="ico" style="opacity:.4">●</span> Q4 Portfolio Review</a>
+  </nav>
+
+  <div style="margin-top:auto" class="nav-group">
+    <p class="eyebrow nav-label">Attendee view</p>
+    <a class="nav-item" href="discover.html"><span class="ico">◎</span> Discover</a>
+    <div class="row between" style="padding:var(--s-2) var(--s-3);margin-top:var(--s-2)">
+      <div class="row gap-2" style="min-width:0">
+        <span class="avatar avatar-sm av-1">MR</span>
+        <span class="t-xs truncate" style="font-weight:560">Maya Rahman</span>
+      </div>
+      <button class="btn btn-ghost btn-icon" data-theme-toggle aria-pressed="false" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="theme-icon">☀</span></button>
+    </div>
+  </div>
+</aside>
+<div class="main">
+  <header class="topbar">
+    <nav class="crumbs"><a href="dashboard.html">Ledger Collective</a><span class="sep">/</span><strong>Money</strong></nav>
+    <div class="grow"></div>
+    <button class="btn btn-outline btn-sm" data-toast="Statement exported as CSV.">Export statement</button>
+    <button class="btn btn-primary btn-sm" data-open-target="payout">Pay out now</button>
+  </header>
+
+  <div class="content">
+    <div class="page-head">
+      <div>
+        <h1 class="h1">Money</h1>
+        <p>Every line below is deterministic. Nothing on this page is predicted, scored or inferred — and the copilot can propose but never move money.</p>
+      </div>
+    </div>
+
+    <!-- ===== Balances ================================================= -->
+    <div class="grid grid-4">
+      <div class="card stat" style="border-color:var(--money-border);background:var(--money-soft)">
+        <span class="label" style="color:var(--money-text)">Available now</span>
+        <span class="value" style="color:var(--money-text)">$11,284.00</span>
+        <span class="delta" style="color:var(--money-text)">Next automatic payout Wed 8 Oct</span>
+      </div>
+      <div class="card stat">
+        <span class="label">On the way to bank</span>
+        <span class="value">$4,120.50</span>
+        <span class="delta delta-flat">Arrives Mon 6 Oct · •••• 4417</span>
+      </div>
+      <div class="card stat">
+        <span class="label">Pending settlement</span>
+        <span class="value">$2,845.00</span>
+        <span class="delta delta-flat">Held 48h against refunds</span>
+      </div>
+      <div class="card stat">
+        <span class="label">Lifetime gross</span>
+        <span class="value">$186,420</span>
+        <span class="delta delta-up">▲ 24% year on year</span>
+      </div>
+    </div>
+
+    <!-- ===== Needs attention ========================================== -->
+    <section class="section">
+      <div class="section-head"><div><h2 class="h2">Needs attention</h2></div></div>
+
+      <div class="col gap-3">
+        <!-- Dispute -->
+        <div class="card" style="border-color:var(--warn-border)">
+          <div class="card-body row-t gap-4">
+            <span class="led-type led-dispute" style="width:32px;height:32px">!</span>
+            <div class="grow">
+              <div class="row gap-2 wrap">
+                <p style="font-weight:620">Chargeback — $140.00</p>
+                <span class="pill pill-warn">Respond by 11 Oct</span>
+              </div>
+              <p class="t-sm t-2" style="margin-top:3px">
+                Founder's table · Hal Brennan · <span class="mono">#CNV-79880</span> ·
+                reason given: <em>product not received</em>
+              </p>
+              <div class="callout mt-4">
+                <span>◈</span>
+                <div>
+                  <strong>You have evidence.</strong> This guest checked in at 7:12 PM on 14 June and
+                  the ticket QR was scanned at the door. Convene has assembled the check-in log,
+                  the ticket record and the event terms into a response packet.
+                </div>
+              </div>
+              <div class="row gap-2 mt-4 wrap">
+                <button class="btn btn-primary btn-sm" data-open-target="dispute">Review the packet</button>
+                <button class="btn btn-outline btn-sm" data-toast="Dispute accepted — $140.00 plus a $15.00 dispute fee will be debited.">Accept the chargeback</button>
+              </div>
+            </div>
+            <div style="text-align:right">
+              <p class="t-xs t-2">Disputed</p>
+              <p class="h3 amount-neg">−$140.00</p>
+              <p class="t-xs t-3">+ $15.00 fee if lost</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Refunds -->
+        <div class="card">
+          <div class="card-head">
+            <h3 class="h3">2 refund requests</h3>
+            <span class="pill pill-ok">Inside your 48-hour policy</span>
+          </div>
+          <div class="list">
+            <div class="list-row">
+              <span class="avatar avatar-sm av-5">KD</span>
+              <div class="grow">
+                <p class="t-sm" style="font-weight:560">Kira Donnelly · Seat at the table</p>
+                <p class="t-xs t-2">Requested 2h ago · "Travel fell through" · <span class="mono">#CNV-80188</span></p>
+              </div>
+              <div style="text-align:right;min-width:90px">
+                <p class="t-sm num" style="font-weight:600">$85.00</p>
+                <p class="t-xs t-3">paid 28 Sep</p>
+              </div>
+              <button class="btn btn-outline btn-sm" data-open-target="refund">Review</button>
+            </div>
+            <div class="list-row">
+              <span class="avatar avatar-sm av-8">OM</span>
+              <div class="grow">
+                <p class="t-sm" style="font-weight:560">Omar Mansour · Seat at the table</p>
+                <p class="t-xs t-2">Requested 5h ago · "Double booked" · <span class="mono">#CNV-80201</span></p>
+              </div>
+              <div style="text-align:right;min-width:90px">
+                <p class="t-sm num" style="font-weight:600">$85.00</p>
+                <p class="t-xs t-3">paid 30 Sep</p>
+              </div>
+              <button class="btn btn-outline btn-sm" data-open-target="refund">Review</button>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span class="t-xs t-2">Both seats would return to the waitlist, where 14 people are queued.</span>
+            <button class="btn btn-primary btn-sm" data-toast="Both refunded. Seats returned to the waitlist." data-undoable>Refund both</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== AI proposal — approval gate, nothing auto-executes ======== -->
+    <section class="section">
+      <article class="ai-card">
+        <div class="ai-card-head">
+          <span class="ai-label">
+            <svg class="ai-mark" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l1.6 4.5L14 6l-4.4 1.5L8 12 6.4 7.5 2 6l4.4-1.5z"/></svg>
+            Payout timing
+          </span>
+          <span class="staged-badge">Staged</span>
+        </div>
+        <div class="ai-card-body col gap-3">
+          <p>
+            You're on daily payouts, but your refund requests cluster in the <strong>72 hours
+            before an event</strong><button class="cite" type="button">1<span class="cite-pop"><span class="src">Refund history · 14 events</span><span class="snip">68 of 94 refunds (<mark>72%</mark>) were requested within 72 hours of the event date. Mean refund value <mark>$78.40</mark>.</span><a class="jump" href="#">See refund history →</a></span></button>.
+            Twice this year a refund landed after payout and pushed your balance negative<button class="cite" type="button">2<span class="cite-pop"><span class="src">Balance history</span><span class="snip">Negative balance on <mark>17 Mar</mark> (−$212.00) and <mark>9 Jun</mark> (−$340.00), both resolved by the next day's sales.</span><a class="jump" href="#">View balance log →</a></span></button>.
+          </p>
+          <dl class="payload">
+            <dt>Action</dt><dd>Change payout schedule</dd>
+            <dt>Target</dt><dd>This Stripe account · all events</dd>
+            <dt>Content</dt><dd>Daily → weekly, every Tuesday</dd>
+            <dt>Impact</dt><dd>Cash arrives up to 6 days later; negative-balance risk removed</dd>
+          </dl>
+          <div class="blast">
+            <div class="unit"><b>+6 days</b><span>max delay to bank</span></div>
+            <div class="unit"><b>$11,284</b><span>next payout, unchanged</span></div>
+            <div class="unit"><b>2 → 0</b><span>est. negative events/yr</span></div>
+          </div>
+          <span class="confidence" data-level="high"><span class="bars"><i></i><i></i><i></i></span> High · your own payment records, 14 events</span>
+          <p class="t-xs t-3">This is a recommendation about timing, not an instruction. Slower payouts
+            cost you working capital — if cash flow matters more than tidy balances, ignore it.</p>
+        </div>
+        <div class="ai-card-foot">
+          <button class="btn btn-primary btn-sm" data-approve="Payout schedule changed to weekly, Tuesdays.">Switch to weekly</button>
+          <button class="btn btn-ghost btn-sm" data-discard>Keep daily</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===== Ledger =================================================== -->
+    <section class="section">
+      <div class="section-head">
+        <div><h2 class="h2">Ledger</h2><p>Gross, fees and net on every movement. Nothing is netted off silently.</p></div>
+        <div class="row gap-2">
+          <div class="segmented" data-toggle-group="single">
+            <button type="button" aria-pressed="true">All</button>
+            <button type="button" aria-pressed="false">Sales</button>
+            <button type="button" aria-pressed="false">Refunds</button>
+            <button type="button" aria-pressed="false">Payouts</button>
+          </div>
+          <input class="input" style="width:180px" placeholder="Search by name or ref" aria-label="Search ledger">
+        </div>
+      </div>
+
+      <div class="card scrollx">
+        <table class="table table-flush">
+          <thead><tr>
+            <th></th><th>Date</th><th>Detail</th><th>Event</th>
+            <th class="r">Gross</th><th class="r">Fees</th><th class="r">Net</th>
+          </tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="led-type led-payout">↑</span></td>
+              <td class="num t-2">4 Oct</td>
+              <td><p style="font-weight:560">Payout to •••• 4417</p><p class="t-xs t-3 mono">po_1Qx84Lm</p></td>
+              <td class="t-2">—</td>
+              <td class="r t-3">—</td><td class="r t-3">—</td>
+              <td class="r num" style="font-weight:600">$4,120.50</td>
+            </tr>
+            <tr>
+              <td><span class="led-type led-sale">↓</span></td>
+              <td class="num t-2">4 Oct</td>
+              <td><p style="font-weight:560">Jules Whitman · Seat at the table</p><p class="t-xs t-3"><span class="code code-ok">EARLYBIRD</span> −$17.00 · <span class="mono">#CNV-80410</span></p></td>
+              <td class="t-2">Founders Dinner</td>
+              <td class="r num">$68.00</td><td class="r num t-2">−$5.37</td>
+              <td class="r num amount-pos">$62.63</td>
+            </tr>
+            <tr>
+              <td><span class="led-type led-sale">↓</span></td>
+              <td class="num t-2">3 Oct</td>
+              <td><p style="font-weight:560">Tomás Vidal · Founder's table</p><p class="t-xs t-3 mono">#CNV-80388</p></td>
+              <td class="t-2">Founders Dinner</td>
+              <td class="r num">$140.00</td><td class="r num t-2">−$11.36</td>
+              <td class="r num amount-pos">$128.64</td>
+            </tr>
+            <tr>
+              <td><span class="led-type led-dispute">!</span></td>
+              <td class="num t-2">2 Oct</td>
+              <td><p style="font-weight:560">Hal Brennan · chargeback opened</p><p class="t-xs t-3">Product not received · <span class="mono">#CNV-79880</span></p></td>
+              <td class="t-2">Founders Dinner (Jun)</td>
+              <td class="r num amount-neg">−$140.00</td><td class="r num t-2">−$15.00</td>
+              <td class="r num amount-neg">−$155.00</td>
+            </tr>
+            <tr>
+              <td><span class="led-type led-refund">↩</span></td>
+              <td class="num t-2">1 Oct</td>
+              <td><p style="font-weight:560">Dana Pyle · Seat at the table</p><p class="t-xs t-3">Refunded in policy · <span class="mono">#CNV-80103</span></p></td>
+              <td class="t-2">Founders Dinner</td>
+              <td class="r num amount-neg">−$85.00</td><td class="r num t-2">+$4.25</td>
+              <td class="r num amount-neg">−$80.75</td>
+            </tr>
+            <tr>
+              <td><span class="led-type led-sale">↓</span></td>
+              <td class="num t-2">1 Oct</td>
+              <td><p style="font-weight:560">Nnamdi Eze · Seat at the table</p><p class="t-xs t-3 mono">#CNV-80095</p></td>
+              <td class="t-2">Founders Dinner</td>
+              <td class="r num">$85.00</td><td class="r num t-2">−$7.02</td>
+              <td class="r num amount-pos">$77.98</td>
+            </tr>
+            <tr>
+              <td><span class="led-type led-sale">↓</span></td>
+              <td class="num t-2">30 Sep</td>
+              <td><p style="font-weight:560">Omar Mansour · Seat at the table</p><p class="t-xs t-3 mono">#CNV-80201</p></td>
+              <td class="t-2">Founders Dinner</td>
+              <td class="r num">$85.00</td><td class="r num t-2">−$7.02</td>
+              <td class="r num amount-pos">$77.98</td>
+            </tr>
+            <tr>
+              <td><span class="led-type led-fee">◈</span></td>
+              <td class="num t-2">30 Sep</td>
+              <td><p style="font-weight:560">Sales tax remitted · NY State</p><p class="t-xs t-3">September · filed automatically</p></td>
+              <td class="t-2">All events</td>
+              <td class="r t-3">—</td><td class="r num t-2">−$1,284.60</td>
+              <td class="r num amount-neg">−$1,284.60</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="card-foot">
+          <span class="t-xs t-2">Showing 8 of 1,204 movements</span>
+          <button class="btn btn-ghost btn-sm" data-toast="Loading…">Load more</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Fee breakdown ============================================ -->
+    <section class="section">
+      <div class="section-head"><div><h2 class="h2">Where the money went · last 30 days</h2></div></div>
+      <div class="split">
+        <div class="card card-body col gap-4">
+          <div class="composition">
+            <span class="seg-1" style="width:88.2%">You · 88.2%</span>
+            <span class="seg-3" style="width:5%">5%</span>
+            <span class="seg-2" style="width:3.4%"></span>
+            <span class="seg-5" style="width:3.4%"></span>
+          </div>
+          <div class="legend">
+            <span><i style="background:#6049F0"></i>Your net — $42,618.24</span>
+            <span><i style="background:#B4791A"></i>Convene 5% — $2,416.00</span>
+            <span><i style="background:#8574F5"></i>Stripe — $1,642.88</span>
+            <span><i style="background:var(--c-ink-400)"></i>Refunds — $1,642.88</span>
+          </div>
+          <hr class="hr" style="margin:0">
+          <div class="fees">
+            <div class="fee-line"><span class="lbl">Gross sales</span><span class="amt num">$48,320.00</span></div>
+            <div class="fee-line"><span class="lbl">Convene platform fee (5%)</span><span class="amt num">−$2,416.00</span></div>
+            <div class="fee-line"><span class="lbl">Stripe processing</span><span class="amt num">−$1,642.88</span></div>
+            <div class="fee-line"><span class="lbl">Refunds issued (19 tickets)</span><span class="amt num">−$1,642.88</span></div>
+            <div class="fee-line total"><span class="lbl">Your net</span><span class="amt num">$42,618.24</span></div>
+          </div>
+        </div>
+        <div class="card sticky-col">
+          <div class="card-head"><h3 class="h3">Payout settings</h3></div>
+          <div class="card-body col gap-4">
+            <div class="row between"><span class="t-sm t-2">Schedule</span><span class="t-sm" style="font-weight:560">Daily</span></div>
+            <div class="row between"><span class="t-sm t-2">Bank</span><span class="t-sm mono">•••• 4417</span></div>
+            <div class="row between"><span class="t-sm t-2">Currency</span><span class="t-sm" style="font-weight:560">USD</span></div>
+            <div class="row between"><span class="t-sm t-2">Minimum</span><span class="t-sm num">$50.00</span></div>
+            <hr class="hr" style="margin:0">
+            <div class="row between"><span class="t-sm t-2">Tax handling</span><span class="pill pill-ok">Automatic</span></div>
+            <div class="row between"><span class="t-sm t-2">Account status</span><span class="pill pill-ok pill-dot">Verified</span></div>
+            <button class="btn btn-outline btn-block btn-sm" data-toast="Stripe settings opened.">Manage in Stripe</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+</div>
+
+<!-- ===== Refund drawer ============================================== -->
+<div class="scrim" data-scrim-for="refund"></div>
+<aside class="drawer" id="refund" role="dialog" aria-modal="true" aria-label="Review refund">
+  <div class="drawer-head">
+    <div><h2 class="h2">Refund request</h2><p class="t-sm t-2">Kira Donnelly · <span class="mono">#CNV-80188</span></p></div>
+    <button class="btn btn-ghost btn-icon" data-close="refund" aria-label="Close">✕</button>
+  </div>
+  <div class="drawer-body col gap-5">
+    <div class="callout callout-ok">
+      <span>✓</span>
+      <div><strong>Inside your policy.</strong> Requested 18 days before the event; you allow full
+        refunds up to 48 hours before.</div>
+    </div>
+
+    <div class="card card-body">
+      <p class="eyebrow" style="margin-bottom:var(--s-3)">What gets returned</p>
+      <div class="fees">
+        <div class="fee-line"><span class="lbl">Ticket</span><span class="amt num">$85.00</span></div>
+        <div class="fee-line"><span class="lbl">Sales tax</span><span class="amt num">$7.54</span></div>
+        <div class="fee-line"><span class="lbl">Platform fee returned to you</span><span class="amt num amount-pos">+$4.25</span></div>
+        <div class="fee-line"><span class="lbl">Stripe fee <span class="info-i" title="Processing fees are not returned by Stripe on a refund.">i</span></span><span class="amt num amount-neg">−$2.77</span></div>
+        <div class="fee-line total"><span class="lbl">Guest receives</span><span class="amt num">$92.54</span></div>
+      </div>
+      <p class="t-xs t-3 mt-4">Net cost to you: <strong class="num">$2.77</strong> — the card
+        processing fee, which Stripe keeps on refunds.</p>
+    </div>
+
+    <div class="field">
+      <label for="rn">Note to guest (optional)</label>
+      <textarea class="textarea" id="rn" rows="3" placeholder="Sorry it didn't work out — we'll see you at the next one."></textarea>
+    </div>
+
+    <div class="callout">
+      <span>◕</span>
+      <div><strong>The seat goes back to the waitlist.</strong> 14 people are queued; the top-ranked
+        request is Lena Cho at 96 fit.</div>
+    </div>
+  </div>
+  <div class="drawer-foot">
+    <button class="btn btn-ghost" data-close="refund">Cancel</button>
+    <button class="btn btn-danger grow" data-close="refund" data-toast="Declined — Kira has been notified.">Decline</button>
+    <button class="btn btn-primary grow" data-close="refund" data-toast="Refunded $92.54 to Kira Donnelly." data-undoable>Refund $92.54</button>
+  </div>
+</aside>
+
+<!-- ===== Dispute modal ============================================== -->
+<div class="scrim" data-scrim-for="dispute"></div>
+<div class="modal" id="dispute" role="dialog" aria-modal="true" aria-label="Dispute response">
+  <div class="card-head">
+    <div><h2 class="h2">Dispute response packet</h2><p class="t-sm t-2">Hal Brennan · $140.00 · due 11 Oct</p></div>
+    <button class="btn btn-ghost btn-icon" data-close="dispute" aria-label="Close">✕</button>
+  </div>
+  <div class="card-body col gap-4">
+    <p class="t-sm t-2">Assembled from your own records. Review each item before submitting — once
+      sent, the packet can't be amended.</p>
+    <div class="evidence">
+      <div class="evidence-item"><span class="idx">1</span><div><p class="what">Check-in log</p><p class="where">Scanned at the door, 14 Jun, 7:12 PM EDT · device "Front desk iPad"</p></div></div>
+      <div class="evidence-item"><span class="idx">2</span><div><p class="what">Ticket record</p><p class="where">Founder's table × 1 · issued 2 Jun · QR <span class="mono">CNV-79880-A</span></p></div></div>
+      <div class="evidence-item"><span class="idx">3</span><div><p class="what">Refund policy at purchase</p><p class="where">"Full refund up to 48 hours before" — shown on the checkout page, accepted 2 Jun</p></div></div>
+      <div class="evidence-item"><span class="idx">4</span><div><p class="what">Email receipt</p><p class="where">Delivered and opened 2 Jun, 4:41 PM</p></div></div>
+      <div class="evidence-item"><span class="idx">5</span><div><p class="what">Post-event survey response</p><p class="where">Submitted 15 Jun — rated the event 4/5</p></div></div>
+    </div>
+    <div class="callout callout-ok">
+      <span>✓</span>
+      <div>Item 5 is the strongest: a survey response the day after the event is hard to square with
+        "product not received".</div>
+    </div>
+    <div class="unverified">
+      <span>⊘</span>
+      <div>Convene assembled this packet but won't estimate your odds of winning. Dispute outcomes
+        are decided by the cardholder's bank on criteria we can't see.</div>
+    </div>
+  </div>
+  <div class="card-foot">
+    <button class="btn btn-ghost" data-close="dispute">Cancel</button>
+    <button class="btn btn-primary" data-close="dispute" data-toast="Response submitted. Stripe will update you within 60–75 days.">Submit response</button>
+  </div>
+</div>
+
+<!-- ===== Payout modal =============================================== -->
+<div class="scrim" data-scrim-for="payout"></div>
+<div class="modal" id="payout" role="dialog" aria-modal="true" aria-label="Pay out now">
+  <div class="card-head"><h2 class="h2">Pay out now</h2><button class="btn btn-ghost btn-icon" data-close="payout" aria-label="Close">✕</button></div>
+  <div class="card-body col gap-4">
+    <div class="field">
+      <label for="pa">Amount</label>
+      <div class="input-group"><span class="input-prefix">$</span><input class="input mono" id="pa" value="11,284.00"></div>
+      <p class="hint">Available now. $2,845.00 is still settling and can't be paid out yet.</p>
+    </div>
+    <div class="row between t-sm"><span class="t-2">To</span><span class="mono">Chase •••• 4417</span></div>
+    <div class="row between t-sm"><span class="t-2">Arrives</span><span style="font-weight:560">Mon 6 Oct</span></div>
+    <div class="row between t-sm"><span class="t-2">Instant payout fee</span><span class="num">$0.00 — standard</span></div>
+    <div class="callout callout-warn">
+      <span>⚠</span>
+      <div>You have <strong>2 open refund requests</strong> worth $170.00 and <strong>1 dispute</strong> worth
+        $155.00. Paying out now could push your balance negative if they all resolve against you.</div>
+    </div>
+  </div>
+  <div class="card-foot">
+    <button class="btn btn-ghost" data-close="payout">Cancel</button>
+    <button class="btn btn-primary" data-close="payout" data-toast="Payout of $11,284.00 initiated.">Pay out $11,284.00</button>
+  </div>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

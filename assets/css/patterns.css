@@ -1,0 +1,505 @@
+/* ==========================================================================
+   Convene — domain patterns
+   Part 1: AI primitives (trust, agency, interaction)
+   Part 2: Money + ticketing primitives
+   Rule: AI surfaces use --ai-*. Money surfaces use --money-*. Never mixed.
+   ========================================================================== */
+
+/* ==========================================================================
+   PART 1 — AI
+   ========================================================================== */
+
+/* --- The AI mark. One glyph, used everywhere, never decorative ----------- */
+.ai-mark {
+  width: 14px; height: 14px; flex: none;
+  color: var(--ai-text);
+}
+.ai-label {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: var(--fs-2xs); font-weight: 650; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--ai-text);
+}
+
+/* --- Copilot dock. Pattern C4: assistant is a panel, never a page -------- */
+.copilot {
+  border-left: 1px solid var(--border); background: var(--surface);
+  position: sticky; top: 0; height: 100vh;
+  display: flex; flex-direction: column;
+}
+.copilot-head {
+  padding: var(--s-4) var(--s-5); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s-3);
+}
+.copilot-body { flex: 1; overflow-y: auto; padding: var(--s-5); display: flex; flex-direction: column; gap: var(--s-4); }
+.copilot-foot { padding: var(--s-4); border-top: 1px solid var(--border); }
+.copilot-input {
+  display: flex; align-items: flex-end; gap: var(--s-2);
+  padding: var(--s-3); border: 1px solid var(--border-strong); border-radius: var(--r-md);
+  background: var(--surface); transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.copilot-input:focus-within { border-color: var(--accent); box-shadow: var(--ai-glow); }
+.copilot-input textarea {
+  flex: 1; border: 0; background: transparent; resize: none; outline: none;
+  font-size: var(--fs-sm); line-height: var(--lh-snug); min-height: 20px; max-height: 120px;
+}
+
+/* --- A6. Source scoping control ------------------------------------------ */
+.source-scope {
+  display: flex; align-items: center; gap: var(--s-2); flex-wrap: wrap;
+  font-size: var(--fs-2xs); color: var(--text-3);
+}
+.scope-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 2px 8px; border-radius: var(--r-full);
+  border: 1px solid var(--border); background: var(--surface-2);
+  font-size: var(--fs-2xs); font-weight: 560; color: var(--text-2); cursor: pointer;
+  transition: all var(--dur-fast) var(--ease);
+}
+.scope-chip[aria-pressed="true"] {
+  background: var(--ai-chip); border-color: var(--ai-border); color: var(--ai-text);
+}
+.scope-chip[aria-pressed="true"]::before { content: "✓"; font-size: 9px; }
+
+/* --- C1. Suggested-action chips ------------------------------------------ */
+.suggest {
+  display: flex; align-items: center; gap: var(--s-3);
+  width: 100%; text-align: left;
+  padding: 10px var(--s-3); border-radius: var(--r-sm);
+  border: 1px solid var(--border); background: var(--surface);
+  font-size: var(--fs-sm); color: var(--text-2); cursor: pointer;
+  transition: all var(--dur-fast) var(--ease);
+}
+.suggest:hover { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-text); }
+.suggest .ico { color: var(--text-3); flex: none; }
+.suggest:hover .ico { color: var(--accent-text); }
+
+/* --- A1 + A2. Citation chip and evidence popover -------------------------
+   One chip per claim, immediately after the claim. Hover reveals the
+   evidence; it is never required to read the sentence.
+   ------------------------------------------------------------------------ */
+.cite {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  min-width: 17px; height: 17px; padding: 0 4px; margin: 0 1px 0 2px;
+  border-radius: var(--r-xs); vertical-align: 1px;
+  background: var(--ai-chip); color: var(--ai-text);
+  font-size: 10px; font-weight: 700; font-variant-numeric: tabular-nums;
+  cursor: pointer; border: 1px solid transparent;
+  transition: all var(--dur-fast) var(--ease);
+}
+.cite:hover, .cite:focus-visible { border-color: var(--ai-border); transform: translateY(-1px); }
+
+.cite-pop {
+  /* `display:none` rather than opacity alone: an absolutely-positioned popover
+     still contributes to document overflow while invisible, which was adding
+     horizontal page scroll near the right edge. */
+  display: none;
+  position: absolute; bottom: calc(100% + 7px); left: 50%;
+  transform: translateX(-50%) translateY(3px);
+  width: min(290px, calc(100vw - 2rem)); padding: var(--s-3) var(--s-4);
+  background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--r-md);
+  box-shadow: var(--sh-lg); z-index: 60;
+  font-size: var(--fs-xs); font-weight: 400; line-height: var(--lh-body);
+  color: var(--text); text-align: left; letter-spacing: normal;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease),
+              display var(--dur-fast) allow-discrete;
+}
+.cite:hover .cite-pop, .cite:focus-visible .cite-pop {
+  display: block; opacity: 1; transform: translateX(-50%);
+}
+@starting-style {
+  .cite:hover .cite-pop, .cite:focus-visible .cite-pop {
+    opacity: 0; transform: translateX(-50%) translateY(3px);
+  }
+}
+/* On narrow screens the popover becomes a bottom sheet — a centred 290px card
+   can't sit under a chip near the viewport edge without clipping. */
+@media (max-width: 700px) {
+  .cite-pop {
+    position: fixed; left: var(--s-4); right: var(--s-4); bottom: var(--s-4);
+    top: auto; width: auto; transform: translateY(6px);
+  }
+  .cite:hover .cite-pop, .cite:focus-visible .cite-pop { transform: none; }
+  @starting-style {
+    .cite:hover .cite-pop, .cite:focus-visible .cite-pop { transform: translateY(6px); }
+  }
+}
+.cite-pop .src {
+  display: flex; align-items: center; gap: 6px; margin-bottom: 5px;
+  font-size: var(--fs-2xs); font-weight: 650; text-transform: uppercase;
+  letter-spacing: 0.05em; color: var(--text-3);
+}
+.cite-pop .snip { color: var(--text-2); }
+.cite-pop .snip mark { background: var(--ai-chip); color: var(--ai-text); padding: 0 2px; border-radius: 2px; }
+/* A4. The citation is not finished until it lands you on the evidence. */
+.cite-pop .jump {
+  display: inline-flex; align-items: center; gap: 4px; margin-top: var(--s-2);
+  font-size: var(--fs-2xs); font-weight: 620; color: var(--accent-text);
+}
+.cite-pop .jump:hover { text-decoration: underline; }
+
+/* --- A5. Confidence. Legible as *why*, never a bare percentage ----------- */
+.confidence { display: inline-flex; align-items: center; gap: 7px; font-size: var(--fs-2xs); font-weight: 600; }
+.confidence .bars { display: flex; gap: 2px; align-items: flex-end; height: 11px; }
+.confidence .bars i { width: 3px; border-radius: 1px; background: var(--border-strong); display: block; }
+.confidence .bars i:nth-child(1) { height: 5px; }
+.confidence .bars i:nth-child(2) { height: 8px; }
+.confidence .bars i:nth-child(3) { height: 11px; }
+.confidence[data-level="high"]   { color: var(--ok-text); }
+.confidence[data-level="medium"] { color: var(--warn-text); }
+.confidence[data-level="low"]    { color: var(--text-3); }
+.confidence[data-level="high"] .bars i { background: var(--ok); }
+.confidence[data-level="medium"] .bars i:nth-child(-n+2) { background: var(--warn); }
+.confidence[data-level="low"] .bars i:nth-child(1) { background: var(--text-3); }
+
+/* --- A3. Evidence list / drawer ------------------------------------------ */
+.evidence { display: flex; flex-direction: column; gap: var(--s-2); }
+.evidence-item {
+  display: flex; gap: var(--s-3); padding: var(--s-3);
+  border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--surface);
+  font-size: var(--fs-xs);
+}
+.evidence-item .idx {
+  width: 17px; height: 17px; flex: none; border-radius: var(--r-xs);
+  background: var(--ai-chip); color: var(--ai-text);
+  display: grid; place-items: center; font-size: 10px; font-weight: 700;
+}
+.evidence-item .what { font-weight: 580; color: var(--text); }
+.evidence-item .where { color: var(--text-3); margin-top: 2px; }
+
+/* --- Fit score. The product's core claim --------------------------------- */
+.fit {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 3px 9px 3px 4px; border-radius: var(--r-full);
+  background: var(--ai-bg); border: 1px solid var(--ai-border);
+  font-size: var(--fs-2xs); font-weight: 650; color: var(--ai-text);
+}
+.fit .ring {
+  width: 18px; height: 18px; border-radius: 50%; flex: none;
+  background: conic-gradient(var(--accent) calc(var(--pct) * 1%), var(--ai-chip) 0);
+  display: grid; place-items: center;
+}
+.fit .ring::after { content: ""; width: 11px; height: 11px; border-radius: 50%; background: var(--surface); }
+.fit-lg { font-size: var(--fs-xs); padding: 5px 12px 5px 5px; }
+.fit-lg .ring { width: 24px; height: 24px; }
+.fit-lg .ring::after { width: 15px; height: 15px; }
+
+/* --- B1 + B2. Staged action card and approval gate -----------------------
+   Nothing has run. The payload is fully inspectable before any side effect.
+   ------------------------------------------------------------------------ */
+.ai-card {
+  background: var(--ai-bg); border: 1px solid var(--ai-border);
+  border-radius: var(--r-lg); overflow: hidden;
+}
+.ai-card-head {
+  padding: var(--s-3) var(--s-4);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s-3);
+  border-bottom: 1px solid var(--ai-border);
+}
+.ai-card-body { padding: var(--s-4); font-size: var(--fs-sm); line-height: var(--lh-body); }
+.ai-card-foot {
+  padding: var(--s-3) var(--s-4); border-top: 1px solid var(--ai-border);
+  display: flex; align-items: center; gap: var(--s-2);
+}
+.staged-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 2px 8px; border-radius: var(--r-full);
+  background: var(--warn-soft); color: var(--warn-text); border: 1px solid var(--warn-border);
+  font-size: var(--fs-2xs); font-weight: 650;
+}
+.staged-badge::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+
+/* The payload. action / target / content / impact, always in this order. */
+.payload {
+  display: grid; grid-template-columns: 76px 1fr; gap: var(--s-2) var(--s-3);
+  padding: var(--s-3); border-radius: var(--r-sm);
+  background: var(--surface); border: 1px solid var(--border);
+  font-size: var(--fs-xs);
+}
+.payload dt { color: var(--text-3); font-weight: 600; text-transform: uppercase; font-size: var(--fs-2xs); letter-spacing: 0.05em; padding-top: 1px; }
+.payload dd { margin: 0; color: var(--text); font-weight: 520; }
+
+/* --- B6. Blast radius. State the cost in the user's own units ------------ */
+.blast {
+  display: flex; align-items: center; gap: var(--s-4); flex-wrap: wrap;
+  padding: var(--s-3); border-radius: var(--r-sm);
+  background: var(--warn-soft); border: 1px solid var(--warn-border);
+  font-size: var(--fs-xs); color: var(--warn-text);
+}
+.blast .unit { display: flex; flex-direction: column; gap: 1px; }
+.blast .unit b { font-size: var(--fs-sm); font-weight: 680; font-variant-numeric: tabular-nums; }
+.blast .unit span { font-size: var(--fs-2xs); opacity: .85; }
+
+/* --- B4. Step ledger ------------------------------------------------------ */
+.ledger-steps { display: flex; flex-direction: column; }
+.step { display: flex; gap: var(--s-3); padding: 7px 0; font-size: var(--fs-xs); position: relative; }
+.step:not(:last-child)::before {
+  content: ""; position: absolute; left: 8px; top: 24px; bottom: -2px;
+  width: 1px; background: var(--border);
+}
+.step .glyph {
+  width: 17px; height: 17px; flex: none; border-radius: 50%; margin-top: 1px;
+  display: grid; place-items: center; font-size: 9px; font-weight: 700;
+  background: var(--surface-2); color: var(--text-3); border: 1px solid var(--border);
+  position: relative; z-index: 1;
+}
+.step[data-state="done"] .glyph { background: var(--ok-soft); color: var(--ok-text); border-color: var(--ok-border); }
+.step[data-state="run"]  .glyph { background: var(--ai-chip); color: var(--ai-text); border-color: var(--ai-border); }
+.step[data-state="run"]  .glyph::after {
+  content: ""; position: absolute; inset: -3px; border-radius: 50%;
+  border: 1.5px solid var(--accent); border-right-color: transparent;
+  animation: spin 800ms linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.step .txt { color: var(--text-2); }
+.step[data-state="done"] .txt { color: var(--text); }
+.step .meta { color: var(--text-3); font-size: var(--fs-2xs); }
+
+/* --- A7. Graceful uncertainty --------------------------------------------- */
+.unverified {
+  display: flex; gap: var(--s-3); padding: var(--s-3) var(--s-4);
+  border: 1px dashed var(--border-strong); border-radius: var(--r-md);
+  background: var(--surface-2); font-size: var(--fs-xs); color: var(--text-2);
+}
+
+/* --- C2. Streaming / skeleton --------------------------------------------- */
+.skel {
+  background: linear-gradient(90deg, var(--surface-2) 25%, var(--border) 50%, var(--surface-2) 75%);
+  background-size: 200% 100%; border-radius: var(--r-xs);
+  animation: shimmer 1.4s linear infinite; height: 11px;
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+/* --- C3. Domain-specific feedback ----------------------------------------- */
+.feedback { display: flex; align-items: center; gap: var(--s-2); }
+.feedback button {
+  padding: 3px 9px; border-radius: var(--r-full);
+  border: 1px solid var(--border); background: var(--surface);
+  font-size: var(--fs-2xs); font-weight: 560; color: var(--text-3); cursor: pointer;
+  transition: all var(--dur-fast) var(--ease);
+}
+.feedback button:hover { border-color: var(--border-strong); color: var(--text); }
+.feedback button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-text); }
+
+/* --- Match card. Where the thesis is visible ------------------------------ */
+.match {
+  display: flex; gap: var(--s-3); padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface);
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.match:hover { border-color: var(--accent-border); box-shadow: var(--sh-sm); }
+.match .name { font-weight: 600; font-size: var(--fs-sm); }
+.match .role { font-size: var(--fs-xs); color: var(--text-2); }
+.match .why { font-size: var(--fs-xs); color: var(--text-2); margin-top: 5px; line-height: var(--lh-body); }
+
+/* ==========================================================================
+   PART 2 — Money and ticketing
+   ========================================================================== */
+
+/* --- Fee breakdown. Three payers, three lines, never one number ---------- */
+.fees { display: flex; flex-direction: column; gap: 7px; font-size: var(--fs-sm); }
+.fee-line { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); }
+.fee-line .lbl { color: var(--text-2); display: inline-flex; align-items: center; gap: 5px; }
+.fee-line .amt { font-variant-numeric: tabular-nums; font-weight: 520; }
+.fee-line.discount .lbl, .fee-line.discount .amt { color: var(--ok-text); font-weight: 580; }
+.fee-line.total {
+  padding-top: var(--s-3); margin-top: var(--s-1); border-top: 1px solid var(--border);
+  font-size: var(--fs-h3); font-weight: 660;
+}
+.fee-line.total .amt { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.info-i {
+  width: 13px; height: 13px; border-radius: 50%; flex: none;
+  border: 1px solid var(--border-strong); color: var(--text-3);
+  display: inline-grid; place-items: center; font-size: 9px; font-weight: 700; cursor: help;
+}
+
+/* --- Ticket tier row ------------------------------------------------------- */
+.tier {
+  display: flex; align-items: flex-start; gap: var(--s-4);
+  padding: var(--s-4); border: 1px solid var(--border-strong); border-radius: var(--r-md);
+  background: var(--surface); transition: all var(--dur-fast) var(--ease);
+}
+.tier:hover { border-color: var(--accent-border); }
+.tier[data-selected="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.tier[data-soldout="true"] { opacity: .55; }
+.tier .price { font-size: var(--fs-h3); font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.tier .fee-note { font-size: var(--fs-2xs); color: var(--text-3); font-variant-numeric: tabular-nums; }
+
+/* --- Stepper --------------------------------------------------------------- */
+.stepper { display: inline-flex; align-items: center; border: 1px solid var(--border-strong); border-radius: var(--r-sm); overflow: hidden; }
+.stepper button {
+  width: 28px; height: 28px; border: 0; background: var(--surface); cursor: pointer;
+  color: var(--text-2); font-size: var(--fs-body); line-height: 1;
+  transition: background var(--dur-fast) var(--ease);
+}
+.stepper button:hover { background: var(--surface-hover); color: var(--text); }
+.stepper button[disabled] { opacity: .35; pointer-events: none; }
+.stepper .qty {
+  min-width: 32px; text-align: center; font-size: var(--fs-sm); font-weight: 600;
+  font-variant-numeric: tabular-nums; border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border); padding: 4px 0; align-self: stretch;
+  display: grid; place-items: center;
+}
+
+/* --- Coupon code ------------------------------------------------------------ */
+.code {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 9px; border-radius: var(--r-xs);
+  background: var(--surface-2); border: 1px dashed var(--border-strong);
+  font-family: var(--font-mono); font-size: var(--fs-xs); font-weight: 600;
+  letter-spacing: 0.02em; text-transform: uppercase; color: var(--text);
+}
+.code-ok { background: var(--ok-soft); border-color: var(--ok-border); color: var(--ok-text); border-style: solid; }
+.code-dead { opacity: .5; text-decoration: line-through; }
+
+/* --- Ledger row ------------------------------------------------------------- */
+.led-type {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; border-radius: var(--r-xs); flex: none;
+  font-size: 11px; font-weight: 700;
+}
+.led-sale   { background: var(--ok-soft); color: var(--ok-text); }
+.led-refund { background: var(--bad-soft); color: var(--bad-text); }
+.led-fee    { background: var(--surface-2); color: var(--text-3); }
+.led-payout { background: var(--money-soft); color: var(--money-text); }
+.led-dispute{ background: var(--warn-soft); color: var(--warn-text); }
+
+/* --- Ticket object (QR) ------------------------------------------------------ */
+.ticket {
+  border: 1px solid var(--border); border-radius: var(--r-lg);
+  background: var(--surface); overflow: hidden; box-shadow: var(--sh-md);
+}
+.ticket-perf {
+  height: 1px; background: repeating-linear-gradient(90deg, var(--border-strong) 0 5px, transparent 5px 10px);
+  position: relative;
+}
+.ticket-perf::before, .ticket-perf::after {
+  content: ""; position: absolute; top: -8px; width: 16px; height: 16px;
+  border-radius: 50%; background: var(--bg); border: 1px solid var(--border);
+}
+.ticket-perf::before { left: -9px; clip-path: inset(0 0 0 50%); }
+.ticket-perf::after  { right: -9px; clip-path: inset(0 50% 0 0); }
+.qr {
+  width: 128px; height: 128px; border-radius: var(--r-sm); flex: none;
+  background-color: var(--surface);
+  background-image:
+    repeating-linear-gradient(0deg, var(--text) 0 4px, transparent 4px 8px),
+    repeating-linear-gradient(90deg, var(--text) 0 4px, transparent 4px 8px);
+  background-size: 8px 8px;
+  border: 5px solid var(--surface); box-shadow: inset 0 0 0 1px var(--border);
+  opacity: .88;
+}
+
+/* --- Bar chart (CSS only) ----------------------------------------------------- */
+.bars-chart { display: flex; align-items: flex-end; gap: 4px; height: 92px; }
+.bars-chart .bar {
+  flex: 1; border-radius: 3px 3px 0 0; background: var(--accent-border);
+  position: relative; transition: background var(--dur-fast) var(--ease); min-height: 3px;
+}
+.bars-chart .bar:hover { background: var(--accent); }
+.bars-chart .bar.hi { background: var(--accent); }
+.bars-chart .bar.money { background: var(--money); opacity: .55; }
+.bars-chart .bar.money.hi { opacity: 1; }
+
+.axis { display: flex; justify-content: space-between; font-size: var(--fs-2xs); color: var(--text-3); margin-top: 6px; }
+
+/* --- Segment bar (room composition) -------------------------------------------- */
+.composition { display: flex; height: 28px; border-radius: var(--r-sm); overflow: hidden; gap: 2px; }
+.composition > span {
+  display: grid; place-items: center; font-size: var(--fs-2xs); font-weight: 650;
+  color: #fff; overflow: hidden; white-space: nowrap;
+}
+.seg-1 { background: #6049F0; } .seg-2 { background: #8574F5; }
+.seg-3 { background: #B4791A; } .seg-4 { background: #107A4D; }
+.seg-5 { background: var(--c-ink-400); }
+.legend { display: flex; flex-wrap: wrap; gap: var(--s-4); font-size: var(--fs-xs); color: var(--text-2); }
+.legend i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; margin-right: 6px; vertical-align: -1px; }
+
+/* --- Public (attendee) shell ---------------------------------------------------- */
+.pub-nav {
+  height: var(--h-topbar); border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(12px);
+  position: sticky; top: 0; z-index: 40;
+}
+.pub-nav-inner {
+  max-width: var(--w-page); margin: 0 auto; height: 100%;
+  padding: 0 var(--s-6); display: flex; align-items: center; gap: var(--s-5);
+}
+.pub-main { max-width: var(--w-page); margin: 0 auto; padding: var(--s-8) var(--s-6) var(--s-16); }
+.pub-main.narrow { max-width: 920px; }
+
+.hero-art {
+  aspect-ratio: 16 / 10; border-radius: var(--r-lg); overflow: hidden;
+  display: grid; place-items: center; position: relative;
+  font-family: var(--font-display); color: #fff; text-align: center; padding: var(--s-6);
+}
+.art-1 { background: linear-gradient(145deg, #4B2FE8, #B4791A); }
+.art-2 { background: linear-gradient(145deg, #0E7490, #107A4D); }
+.art-3 { background: linear-gradient(145deg, #BE185D, #4B2FE8); }
+.art-4 { background: linear-gradient(145deg, #16151A, #55515F); }
+.art-5 { background: linear-gradient(145deg, #B4791A, #C8372D); }
+.art-6 { background: linear-gradient(145deg, #107A4D, #0E7490); }
+.art-thumb { aspect-ratio: 3 / 2; border-radius: var(--r-md); }
+
+/* --- Date block ------------------------------------------------------------------ */
+.datebox {
+  width: 46px; flex: none; border-radius: var(--r-sm); overflow: hidden;
+  border: 1px solid var(--border); background: var(--surface); text-align: center;
+}
+.datebox .m {
+  background: var(--surface-2); font-size: var(--fs-2xs); font-weight: 650;
+  text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-2); padding: 2px 0;
+  border-bottom: 1px solid var(--border);
+}
+.datebox .d { font-size: var(--fs-h3); font-weight: 660; padding: 3px 0; font-variant-numeric: tabular-nums; }
+
+/* --- Responsive ------------------------------------------------------------------- */
+@media (max-width: 1180px) {
+  .shell.has-copilot { grid-template-columns: var(--w-sidebar) 1fr; }
+  .shell.has-copilot .copilot { display: none; }
+}
+@media (max-width: 900px) {
+  .shell, .shell.has-copilot { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+  /* minmax(0,1fr), not 1fr: a grid item defaults to min-width:auto and will
+     refuse to shrink below its min-content width, overflowing the page. */
+  .split, .split-wide { grid-template-columns: minmax(0, 1fr); }
+  .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sticky-col { position: static; }
+}
+
+/* The public nav is a single non-wrapping row; drop secondary items before it
+   pushes the page wider than the viewport. */
+@media (max-width: 820px) {
+  .pub-nav-inner > nav { display: none; }
+  .pub-nav-inner .btn-outline { display: none; }
+}
+@media (max-width: 460px) {
+  .pub-nav-inner { gap: var(--s-3); }
+  .pub-nav-inner .brand-name { display: none; }
+}
+/* Dense console chrome: the topbar and section-head control rows are
+   non-wrapping flex rows. On a phone they were the sole cause of page-level
+   horizontal scroll — the data tables were already contained by `.scrollx`. */
+@media (max-width: 820px) {
+  .topbar {
+    height: auto; min-height: var(--h-topbar);
+    flex-wrap: wrap; padding: var(--s-3) var(--s-4);
+  }
+  .topbar .crumbs { width: 100%; }
+  .section-head { flex-direction: column; align-items: stretch; }
+  .section-head > div, .section-head > .row { flex-wrap: wrap; }
+  .card-head, .card-foot, .list-row { flex-wrap: wrap; }
+}
+
+@media (max-width: 620px) {
+  :root { --fs-display: 2.25rem; --fs-h1: 1.5rem; }
+  .content, .pub-main { padding-left: var(--s-4); padding-right: var(--s-4); }
+  .pub-nav-inner { padding: 0 var(--s-4); }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .page-head { flex-direction: column; }
+  /* Last-resort wrap so no inline-width child can push the page wider. */
+  .row, .row-t { flex-wrap: wrap; }
+  .avatar-stack, .stepper, .segmented, .meter, .composition { flex-wrap: nowrap; }
+  .scrollx { -webkit-overflow-scrolling: touch; }
+}

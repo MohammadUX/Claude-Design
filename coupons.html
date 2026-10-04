@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Promotions · Convene</title>
+<meta name="description" content="Discount codes as a composition instrument, not just a price cut.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/patterns.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234B2FE8'/><text x='16' y='23' font-family='Georgia,serif' font-size='19' fill='white' text-anchor='middle'>C</text></svg>">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">C</span>
+    <span class="brand-name">Convene</span>
+  </a>
+
+  <nav class="nav-group" aria-label="Console">
+    <p class="eyebrow nav-label">Console</p>
+    <a class="nav-item" href="dashboard.html"><span class="ico">◧</span> Home</a>
+    <a class="nav-item" href="audience.html"><span class="ico">◕</span> Audience <span class="count">1,284</span></a>
+    <a class="nav-item" href="money.html"><span class="ico">◈</span> Money <span class="count">3</span></a>
+    <a class="nav-item" href="coupons.html" aria-current="page"><span class="ico">◇</span> Promotions</a>
+  </nav>
+
+  <nav class="nav-group" aria-label="Events">
+    <p class="eyebrow nav-label">Events</p>
+    <a class="nav-item" href="create.html"><span class="ico">＋</span> Create event</a>
+    <a class="nav-item" href="tickets.html"><span class="ico">●</span> Fintech Founders Dinner</a>
+    <a class="nav-item" href="tickets.html"><span class="ico" style="opacity:.4">●</span> Design Systems Night</a>
+    <a class="nav-item" href="tickets.html"><span class="ico" style="opacity:.4">●</span> Q4 Portfolio Review</a>
+  </nav>
+
+  <div style="margin-top:auto" class="nav-group">
+    <p class="eyebrow nav-label">Attendee view</p>
+    <a class="nav-item" href="discover.html"><span class="ico">◎</span> Discover</a>
+    <div class="row between" style="padding:var(--s-2) var(--s-3);margin-top:var(--s-2)">
+      <div class="row gap-2" style="min-width:0">
+        <span class="avatar avatar-sm av-1">MR</span>
+        <span class="t-xs truncate" style="font-weight:560">Maya Rahman</span>
+      </div>
+      <button class="btn btn-ghost btn-icon" data-theme-toggle aria-pressed="false" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="theme-icon">☀</span></button>
+    </div>
+  </div>
+</aside>
+<div class="main">
+  <header class="topbar">
+    <nav class="crumbs"><a href="dashboard.html">Ledger Collective</a><span class="sep">/</span><strong>Promotions</strong></nav>
+    <div class="grow"></div>
+    <button class="btn btn-outline btn-sm" data-toast="Report exported.">Export report</button>
+    <button class="btn btn-primary btn-sm" data-open-target="newcode">＋ New code</button>
+  </header>
+
+  <div class="content">
+    <div class="page-head">
+      <div>
+        <h1 class="h1">Promotions</h1>
+        <p>Most platforms treat a discount as a lever on volume. Here it's also a lever on who shows up — so every code reports revenue <em>and</em> composition.</p>
+      </div>
+    </div>
+
+    <div class="grid grid-4">
+      <div class="card stat"><span class="label">Active codes</span><span class="value">4</span><span class="delta delta-flat">2 expiring this month</span></div>
+      <div class="card stat"><span class="label">Redemptions</span><span class="value">139</span><span class="delta delta-up">▲ 22.7%</span></div>
+      <div class="card stat"><span class="label">Discount given</span><span class="value" style="color:var(--money-text)">$3,284</span><span class="delta delta-flat">6.8% of gross</span></div>
+      <div class="card stat"><span class="label">Revenue influenced</span><span class="value">$18,940</span><span class="delta delta-up">5.8× the discount</span></div>
+    </div>
+
+    <!-- ===== AI: composition-targeted coupon ========================== -->
+    <section class="section">
+      <article class="ai-card">
+        <div class="ai-card-head">
+          <span class="ai-label">
+            <svg class="ai-mark" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l1.6 4.5L14 6l-4.4 1.5L8 12 6.4 7.5 2 6l4.4-1.5z"/></svg>
+            Fill the empty table
+          </span>
+          <span class="staged-badge">Staged</span>
+        </div>
+        <div class="ai-card-body col gap-3">
+          <p>
+            Founders Dinner has <strong>zero risk operators</strong> and a six-seat table themed
+            for them<button class="cite" type="button">1<span class="cite-pop"><span class="src">Guest list · 32 confirmed</span><span class="snip">No confirmed guest lists <mark>risk</mark>, <mark>fraud</mark> or <mark>compliance</mark>. Table 3 theme: "fraud without friction".</span><a class="jump" href="guests.html">Open guest list →</a></span></button>.
+            Price is the likely blocker: risk operators are mostly salaried, and your paid conversion
+            for that segment runs at <strong>a third of the founder rate</strong><button class="cite" type="button">2<span class="cite-pop"><span class="src">Audience · 14 events</span><span class="snip">Invite-to-purchase conversion: founders <mark>31%</mark>, investors <mark>24%</mark>, risk operators <mark>11%</mark>. Risk operators attend free events at <mark>38%</mark>.</span><a class="jump" href="audience.html">See segment data →</a></span></button>.
+          </p>
+          <dl class="payload">
+            <dt>Action</dt><dd>Create a hidden code and invite</dd>
+            <dt>Target</dt><dd>12 risk operators in your audience, fit &gt; 80</dd>
+            <dt>Content</dt><dd><span class="code">RISKTABLE</span> · 40% off · 12 uses · expires 18 Oct</dd>
+            <dt>Impact</dt><dd>−$408 gross at full redemption; fills table 3</dd>
+          </dl>
+          <div class="blast">
+            <div class="unit"><b>12</b><span>invites</span></div>
+            <div class="unit"><b>−$408</b><span>max discount</span></div>
+            <div class="unit"><b>0% → 16%</b><span>risk operators</span></div>
+            <div class="unit"><b>~5</b><span>est. redemptions</span></div>
+          </div>
+          <span class="confidence" data-level="high"><span class="bars"><i></i><i></i><i></i></span> High · composition is observed; conversion rate is from 14 of your events</span>
+          <p class="t-xs t-3">A 40% discount on five seats costs you $170 and buys a table that
+            currently has nothing to talk about. That trade is yours to make, not ours.</p>
+        </div>
+        <div class="ai-card-foot">
+          <button class="btn btn-primary btn-sm" data-approve="RISKTABLE created, 12 invites queued.">Create &amp; invite</button>
+          <button class="btn btn-outline btn-sm" data-open-target="newcode">Edit first</button>
+          <button class="btn btn-ghost btn-sm" data-discard>Dismiss</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===== Codes =================================================== -->
+    <section class="section">
+      <div class="section-head">
+        <div><h2 class="h2">Codes</h2></div>
+        <div class="segmented" data-toggle-group="single">
+          <button type="button" aria-pressed="true">Active</button>
+          <button type="button" aria-pressed="false">Scheduled</button>
+          <button type="button" aria-pressed="false">Ended</button>
+        </div>
+      </div>
+
+      <div class="card scrollx">
+        <table class="table table-flush">
+          <thead><tr>
+            <th>Code</th><th>Discount</th><th>Applies to</th><th>Used</th>
+            <th>Window</th><th class="r">Discount given</th><th class="r">Revenue</th><th></th>
+          </tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="code code-ok">EARLYBIRD</span></td>
+              <td><span style="font-weight:560">20%</span></td>
+              <td class="t-2">All tiers · Founders Dinner</td>
+              <td>
+                <div class="row gap-2"><span class="num t-sm">68 / 100</span>
+                  <div class="meter" style="width:52px"><span class="fill" style="width:68%"></span></div></div>
+              </td>
+              <td class="t-2 t-xs">1–14 Sep</td>
+              <td class="r num">$1,156.00</td>
+              <td class="r num amount-pos">$4,624.00</td>
+              <td><button class="btn btn-ghost btn-sm" data-toast="Editing EARLYBIRD.">Edit</button></td>
+            </tr>
+            <tr>
+              <td><span class="code code-ok">FIRSTTIME</span></td>
+              <td><span style="font-weight:560">25%</span></td>
+              <td class="t-2">Seat at the table only</td>
+              <td>
+                <div class="row gap-2"><span class="num t-sm">41 / ∞</span>
+                  <div class="meter" style="width:52px"><span class="fill" style="width:41%"></span></div></div>
+              </td>
+              <td class="t-2 t-xs">Ongoing</td>
+              <td class="r num">$871.25</td>
+              <td class="r num amount-pos">$2,613.75</td>
+              <td><button class="btn btn-ghost btn-sm" data-toast="Editing FIRSTTIME.">Edit</button></td>
+            </tr>
+            <tr>
+              <td><span class="code code-ok">COMMUNITY</span></td>
+              <td><span style="font-weight:560">50%</span></td>
+              <td class="t-2">Unlocks the hidden tier</td>
+              <td>
+                <div class="row gap-2"><span class="num t-sm">22 / 40</span>
+                  <div class="meter" style="width:52px"><span class="fill" style="width:55%"></span></div></div>
+              </td>
+              <td class="t-2 t-xs">Ongoing</td>
+              <td class="r num">$935.00</td>
+              <td class="r num amount-pos">$935.00</td>
+              <td><button class="btn btn-ghost btn-sm" data-toast="Editing COMMUNITY.">Edit</button></td>
+            </tr>
+            <tr>
+              <td><span class="code code-ok">PARTNER10</span></td>
+              <td><span style="font-weight:560">$10 off</span></td>
+              <td class="t-2">All tiers · all events</td>
+              <td>
+                <div class="row gap-2"><span class="num t-sm">8 / 50</span>
+                  <div class="meter" style="width:52px"><span class="fill-mute" style="width:16%"></span></div></div>
+              </td>
+              <td class="t-2 t-xs">Until 31 Dec</td>
+              <td class="r num">$80.00</td>
+              <td class="r num amount-pos">$680.00</td>
+              <td><button class="btn btn-ghost btn-sm" data-toast="Editing PARTNER10.">Edit</button></td>
+            </tr>
+            <tr style="opacity:.6">
+              <td><span class="code code-dead">SUMMER24</span></td>
+              <td><span style="font-weight:560">30%</span></td>
+              <td class="t-2">Expired</td>
+              <td><span class="num t-sm">112 / 120</span></td>
+              <td class="t-2 t-xs">Ended 31 Aug</td>
+              <td class="r num">$2,856.00</td>
+              <td class="r num">$6,664.00</td>
+              <td><button class="btn btn-ghost btn-sm" data-toast="Duplicated as a new code.">Duplicate</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== What codes did to the room ============================== -->
+    <section class="section">
+      <div class="section-head">
+        <div><h2 class="h2">What each code did to the room</h2><p>Discounts move composition, not just volume. This is the half of the story most platforms don't show.</p></div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card card-body col gap-4">
+          <div class="row between">
+            <span class="code code-ok">EARLYBIRD</span>
+            <span class="pill pill-warn">Concentrated the room</span>
+          </div>
+          <p class="t-sm t-2">
+            68 redemptions, but <strong style="color:var(--text)">54 went to people who'd already
+            attended three or more of your events</strong><button class="cite" type="button">1<span class="cite-pop"><span class="src">Redemption records · 68</span><span class="snip">54 of 68 redeemers (<mark>79%</mark>) had attended ≥3 prior Ledger Collective events. 6 were first-time attendees.</span><a class="jump" href="audience.html">See redeemers →</a></span></button>.
+            You discounted your most loyal guests — the ones most likely to pay full price.
+          </p>
+          <div class="composition" style="height:22px">
+            <span class="seg-1" style="width:79%">Repeat 79%</span>
+            <span class="seg-4" style="width:9%"></span>
+            <span class="seg-5" style="width:12%"></span>
+          </div>
+          <div class="legend t-xs">
+            <span><i style="background:#6049F0"></i>Repeat (3+)</span>
+            <span><i style="background:#107A4D"></i>First-time</span>
+            <span><i style="background:var(--c-ink-400)"></i>Occasional</span>
+          </div>
+          <div class="callout callout-warn">
+            <span>⚠</span>
+            <div>Cost of discounting people who'd have bought anyway:
+              <strong class="num">~$918</strong> of the $1,156 given.</div>
+          </div>
+        </div>
+
+        <div class="card card-body col gap-4">
+          <div class="row between">
+            <span class="code code-ok">COMMUNITY</span>
+            <span class="pill pill-ok">Widened the room</span>
+          </div>
+          <p class="t-sm t-2">
+            22 redemptions, <strong style="color:var(--text)">19 from people who had never attended
+            a Ledger Collective event</strong><button class="cite" type="button">1<span class="cite-pop"><span class="src">Redemption records · 22</span><span class="snip">19 of 22 redeemers (<mark>86%</mark>) had zero prior attendance. 11 have since registered for a second event at full price.</span><a class="jump" href="audience.html">See redeemers →</a></span></button>.
+            Eleven came back and paid full price — this code paid for itself.
+          </p>
+          <div class="composition" style="height:22px">
+            <span class="seg-4" style="width:86%">First-time 86%</span>
+            <span class="seg-5" style="width:14%"></span>
+          </div>
+          <div class="legend t-xs">
+            <span><i style="background:#107A4D"></i>First-time</span>
+            <span><i style="background:var(--c-ink-400)"></i>Occasional</span>
+          </div>
+          <div class="callout callout-ok">
+            <span>✓</span>
+            <div>$935 given, <strong class="num">$1,870</strong> in full-price repeat purchases since.
+              Net positive.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+</div>
+
+<!-- ===== New code modal ============================================== -->
+<div class="scrim" data-scrim-for="newcode"></div>
+<div class="modal" id="newcode" role="dialog" aria-modal="true" aria-label="New discount code">
+  <div class="card-head">
+    <h2 class="h2">New code</h2>
+    <button class="btn btn-ghost btn-icon" data-close="newcode" aria-label="Close">✕</button>
+  </div>
+  <div class="card-body col gap-5">
+    <div class="field">
+      <label for="cc">Code</label>
+      <input class="input mono" id="cc" value="RISKTABLE" style="text-transform:uppercase">
+      <p class="hint">Guests type this at checkout. Case-insensitive.</p>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="field">
+        <label for="ct">Type</label>
+        <select class="select" id="ct"><option selected>Percentage off</option><option>Fixed amount off</option><option>Unlock a hidden tier</option></select>
+      </div>
+      <div class="field">
+        <label for="cv">Amount</label>
+        <div class="input-group"><input class="input num" id="cv" value="40"><span class="input-prefix" style="border:1px solid var(--border-strong);border-left:0;border-radius:0 var(--r-sm) var(--r-sm) 0">%</span></div>
+      </div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="field"><label for="cl">Total uses</label><input class="input num" id="cl" value="12"><p class="hint">Leave blank for unlimited.</p></div>
+      <div class="field"><label for="cp">Per person</label><input class="input num" id="cp" value="1"></div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="field"><label for="cs">Starts</label><input class="input" id="cs" type="date"></div>
+      <div class="field"><label for="ce">Ends</label><input class="input" id="ce" type="date"></div>
+    </div>
+
+    <div class="field">
+      <label>Applies to</label>
+      <div class="col gap-2" data-select-group>
+        <div class="choice" data-selectable data-selected="true"><span class="dot"></span><div><p class="t-sm" style="font-weight:560">All tiers · Fintech Founders Dinner</p></div></div>
+        <div class="choice" data-selectable data-selected="false"><span class="dot"></span><div><p class="t-sm" style="font-weight:560">Seat at the table only</p></div></div>
+        <div class="choice" data-selectable data-selected="false"><span class="dot"></span><div><p class="t-sm" style="font-weight:560">Every event in this calendar</p></div></div>
+      </div>
+    </div>
+
+    <div class="col gap-3">
+      <label class="switch"><input type="checkbox" checked><span class="track"></span><span class="t-sm">Hidden — only works if someone has the code</span></label>
+      <label class="switch"><input type="checkbox" checked><span class="track"></span><span class="t-sm">Track composition impact</span></label>
+    </div>
+
+    <div class="callout callout-money">
+      <span>◈</span>
+      <div>At 12 uses on the $85 tier, this code gives away a maximum of
+        <strong class="num">$408.00</strong>. Your platform fee is charged on the discounted price.</div>
+    </div>
+  </div>
+  <div class="card-foot">
+    <button class="btn btn-ghost" data-close="newcode">Cancel</button>
+    <button class="btn btn-primary" data-close="newcode" data-toast="RISKTABLE is live.">Create code</button>
+  </div>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home · Convene</title>
+<meta name="description" content="Organizer console — events, revenue and room composition at a glance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/patterns.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234B2FE8'/><text x='16' y='23' font-family='Georgia,serif' font-size='19' fill='white' text-anchor='middle'>C</text></svg>">
+</head>
+<body>
+<div class="shell has-copilot">
+<aside class="sidebar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">C</span>
+    <span class="brand-name">Convene</span>
+  </a>
+
+  <nav class="nav-group" aria-label="Console">
+    <p class="eyebrow nav-label">Console</p>
+    <a class="nav-item" href="dashboard.html" aria-current="page"><span class="ico">◧</span> Home</a>
+    <a class="nav-item" href="audience.html"><span class="ico">◕</span> Audience <span class="count">1,284</span></a>
+    <a class="nav-item" href="money.html"><span class="ico">◈</span> Money <span class="count">3</span></a>
+    <a class="nav-item" href="coupons.html"><span class="ico">◇</span> Promotions</a>
+  </nav>
+
+  <nav class="nav-group" aria-label="Events">
+    <p class="eyebrow nav-label">Events</p>
+    <a class="nav-item" href="create.html"><span class="ico">＋</span> Create event</a>
+    <a class="nav-item" href="tickets.html"><span class="ico">●</span> Fintech Founders Dinner</a>
+    <a class="nav-item" href="tickets.html"><span class="ico" style="opacity:.4">●</span> Design Systems Night</a>
+    <a class="nav-item" href="tickets.html"><span class="ico" style="opacity:.4">●</span> Q4 Portfolio Review</a>
+  </nav>
+
+  <div style="margin-top:auto" class="nav-group">
+    <p class="eyebrow nav-label">Attendee view</p>
+    <a class="nav-item" href="discover.html"><span class="ico">◎</span> Discover</a>
+    <div class="row between" style="padding:var(--s-2) var(--s-3);margin-top:var(--s-2)">
+      <div class="row gap-2" style="min-width:0">
+        <span class="avatar avatar-sm av-1">MR</span>
+        <span class="t-xs truncate" style="font-weight:560">Maya Rahman</span>
+      </div>
+      <button class="btn btn-ghost btn-icon" data-theme-toggle aria-pressed="false" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="theme-icon">☀</span></button>
+    </div>
+  </div>
+</aside>
+<div class="main">
+  <header class="topbar">
+    <nav class="crumbs"><a href="dashboard.html">Ledger Collective</a><span class="sep">/</span><strong>Home</strong></nav>
+    <div class="grow"></div>
+    <button class="btn btn-ghost btn-sm" data-toast="Nothing new since this morning.">Activity</button>
+    <a class="btn btn-primary btn-sm" href="create.html">＋ Create event</a>
+  </header>
+
+  <div class="content">
+    <div class="page-head">
+      <div>
+        <h1 class="h1">Good morning, Maya</h1>
+        <p>Three events live. Two need a decision from you today.</p>
+      </div>
+      <div class="segmented" data-toggle-group="single">
+        <button type="button" aria-pressed="false">7d</button>
+        <button type="button" aria-pressed="true">30d</button>
+        <button type="button" aria-pressed="false">90d</button>
+      </div>
+    </div>
+
+    <!-- ===== Stats ==================================================== -->
+    <div class="grid grid-4">
+      <div class="card stat">
+        <span class="label">Gross sales</span>
+        <span class="value">$48,320</span>
+        <span class="delta delta-up">▲ 18.4% vs prior 30d</span>
+      </div>
+      <div class="card stat">
+        <span class="label">Tickets sold</span>
+        <span class="value">612</span>
+        <span class="delta delta-up">▲ 9.1%</span>
+      </div>
+      <div class="card stat">
+        <span class="label">Next payout</span>
+        <span class="value" style="color:var(--money-text)">$11,284</span>
+        <span class="delta delta-flat">Wed 8 Oct · daily schedule</span>
+      </div>
+      <div class="card stat">
+        <span class="label">Fill rate</span>
+        <span class="value">87%</span>
+        <span class="delta delta-down">▼ 4.2% — one event lagging</span>
+      </div>
+    </div>
+
+    <!-- ===== Needs a decision ========================================= -->
+    <section class="section">
+      <div class="section-head">
+        <div><h2 class="h2">Needs a decision</h2><p>Things that stall if you don't act.</p></div>
+      </div>
+      <div class="card list">
+        <div class="list-row">
+          <span class="led-type led-sale">✓</span>
+          <div class="grow">
+            <p class="t-sm" style="font-weight:580">6 guests waiting on approval</p>
+            <p class="t-xs t-2">Fintech Founders Dinner · oldest request 2 days ago</p>
+          </div>
+          <a class="btn btn-outline btn-sm" href="guests.html">Review</a>
+        </div>
+        <div class="list-row">
+          <span class="led-type led-dispute">!</span>
+          <div class="grow">
+            <p class="t-sm" style="font-weight:580">1 chargeback opened — $140.00</p>
+            <p class="t-xs t-2">Respond by 11 Oct or the dispute is forfeited</p>
+          </div>
+          <a class="btn btn-outline btn-sm" href="money.html">Respond</a>
+        </div>
+        <div class="list-row">
+          <span class="led-type led-refund">↩</span>
+          <div class="grow">
+            <p class="t-sm" style="font-weight:580">2 refund requests inside the 48-hour window</p>
+            <p class="t-xs t-2">Your policy auto-approves these — confirm or override</p>
+          </div>
+          <a class="btn btn-outline btn-sm" href="money.html">Review</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Events =================================================== -->
+    <section class="section">
+      <div class="section-head">
+        <div><h2 class="h2">Your events</h2></div>
+        <a class="t-sm" href="#" style="color:var(--accent-text);font-weight:600">View all 14 →</a>
+      </div>
+
+      <div class="col gap-3">
+        <a class="card card-link card-pad row gap-5" href="tickets.html">
+          <div class="datebox"><div class="m">Oct</div><div class="d">22</div></div>
+          <div class="grow" style="min-width:0">
+            <div class="row gap-2"><p style="font-weight:620">Fintech Founders Dinner</p><span class="pill pill-ok pill-dot">On sale</span></div>
+            <p class="t-xs t-2" style="margin-top:3px">Soho, New York · $85 · approval required</p>
+            <div class="meter mt-4" style="max-width:280px"><span class="fill" style="width:80%"></span></div>
+            <p class="t-xs t-3 mt-2">32 of 40 seats · 6 pending</p>
+          </div>
+          <div style="text-align:right">
+            <p class="h3 num">$2,720</p>
+            <p class="t-xs t-2">gross</p>
+          </div>
+        </a>
+
+        <a class="card card-link card-pad row gap-5" href="tickets.html">
+          <div class="datebox"><div class="m">Oct</div><div class="d">28</div></div>
+          <div class="grow" style="min-width:0">
+            <div class="row gap-2"><p style="font-weight:620">Design Systems Night</p><span class="pill pill-warn">Waitlist</span></div>
+            <p class="t-xs t-2" style="margin-top:3px">Williamsburg, Brooklyn · free · 41 on waitlist</p>
+            <div class="meter mt-4" style="max-width:280px"><span class="fill-ok" style="width:98%"></span></div>
+            <p class="t-xs t-3 mt-2">118 of 120 seats · at capacity</p>
+          </div>
+          <div style="text-align:right">
+            <p class="h3 num t-3">$0</p>
+            <p class="t-xs t-2">free event</p>
+          </div>
+        </a>
+
+        <a class="card card-link card-pad row gap-5" href="tickets.html" style="border-color:var(--warn-border)">
+          <div class="datebox"><div class="m">Nov</div><div class="d">12</div></div>
+          <div class="grow" style="min-width:0">
+            <div class="row gap-2"><p style="font-weight:620">Q4 Portfolio Review</p><span class="pill pill-bad">Behind pace</span></div>
+            <p class="t-xs t-2" style="margin-top:3px">Flatiron, New York · $80 · open registration</p>
+            <div class="meter mt-4" style="max-width:280px"><span class="fill-bad" style="width:23%"></span></div>
+            <p class="t-xs t-3 mt-2">14 of 60 seats · 39 days out</p>
+          </div>
+          <div style="text-align:right">
+            <p class="h3 num">$1,120</p>
+            <p class="t-xs t-2">gross</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== Revenue ================================================== -->
+    <section class="section">
+      <div class="section-head">
+        <div><h2 class="h2">Sales, last 30 days</h2><p>Gross before fees. Payouts land the next business day.</p></div>
+        <a class="t-sm" href="money.html" style="color:var(--accent-text);font-weight:600">Open the ledger →</a>
+      </div>
+      <div class="card card-body">
+        <div class="bars-chart">
+          <div class="bar" style="height:22%"></div><div class="bar" style="height:31%"></div>
+          <div class="bar" style="height:28%"></div><div class="bar" style="height:44%"></div>
+          <div class="bar" style="height:38%"></div><div class="bar" style="height:19%"></div>
+          <div class="bar" style="height:14%"></div><div class="bar" style="height:52%"></div>
+          <div class="bar hi" style="height:88%"></div><div class="bar" style="height:61%"></div>
+          <div class="bar" style="height:47%"></div><div class="bar" style="height:35%"></div>
+          <div class="bar" style="height:29%"></div><div class="bar" style="height:41%"></div>
+          <div class="bar" style="height:58%"></div><div class="bar" style="height:72%"></div>
+          <div class="bar" style="height:44%"></div><div class="bar" style="height:26%"></div>
+          <div class="bar" style="height:33%"></div><div class="bar" style="height:49%"></div>
+          <div class="bar" style="height:67%"></div><div class="bar" style="height:55%"></div>
+          <div class="bar" style="height:38%"></div><div class="bar" style="height:24%"></div>
+          <div class="bar" style="height:42%"></div><div class="bar" style="height:63%"></div>
+          <div class="bar hi" style="height:79%"></div><div class="bar" style="height:51%"></div>
+          <div class="bar" style="height:36%"></div><div class="bar" style="height:45%"></div>
+        </div>
+        <div class="axis"><span>5 Sep</span><span>14 Sep · early-bird launch</span><span>4 Oct</span></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ===== Copilot dock ================================================= -->
+<aside class="copilot" aria-label="Convene copilot">
+  <div class="copilot-head">
+    <span class="ai-label">
+      <svg class="ai-mark" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l1.6 4.5L14 6l-4.4 1.5L8 12 6.4 7.5 2 6l4.4-1.5z"/><path d="M13 10.5l.7 1.9 1.8.6-1.8.6-.7 1.9-.7-1.9-1.8-.6 1.8-.6z"/></svg>
+      Copilot
+    </span>
+    <button class="btn btn-ghost btn-sm" data-toast="History cleared.">Clear</button>
+  </div>
+
+  <div class="copilot-body">
+    <!-- Pattern B1/B2/B6 — staged action, inspectable payload, blast radius -->
+    <article class="ai-card">
+      <div class="ai-card-head">
+        <span class="t-xs" style="font-weight:620;color:var(--ai-text)">Q4 Portfolio Review is behind pace</span>
+        <span class="staged-badge">Staged</span>
+      </div>
+      <div class="ai-card-body col gap-3">
+        <p>
+          14 of 60 seats with 39 days left — that's <strong>42% behind</strong> where your last three
+          paid events sat at this point<button class="cite" type="button">1<span class="cite-pop"><span class="src">Your event history · 3 comparable</span><span class="snip">At 39 days out, Portfolio Review '26 Q2 was at <mark>58%</mark>, Q1 at <mark>61%</mark>, and Founders Dinner Sep at <mark>49%</mark>. Current event: <mark>23%</mark>.</span><a class="jump" href="#">Compare events →</a></span></button>.
+          I found <strong>86 people who match this room</strong> and haven't been invited<button class="cite" type="button">2<span class="cite-pop"><span class="src">Audience · 1,284 members</span><span class="snip">86 members score <mark>&gt;70 fit</mark> against this event's confirmed guest list and have <mark>no invite</mark> on record. 61 attended a Ledger Collective event in the last 12 months.</span><a class="jump" href="audience.html">Open the list →</a></span></button>.
+        </p>
+
+        <dl class="payload">
+          <dt>Action</dt><dd>Send invite · one email, no follow-up</dd>
+          <dt>Target</dt><dd>86 members, fit &gt; 70, never invited</dd>
+          <dt>Content</dt><dd>Your "Portfolio Review" template, unedited</dd>
+          <dt>Impact</dt><dd>Est. 22 registrations (26% historical)</dd>
+        </dl>
+
+        <div class="blast">
+          <div class="unit"><b>86</b><span>emails sent</span></div>
+          <div class="unit"><b>~22</b><span>est. registrations</span></div>
+          <div class="unit"><b>+$1,760</b><span>est. gross</span></div>
+        </div>
+
+        <span class="confidence" data-level="medium"><span class="bars"><i></i><i></i><i></i></span> Medium · 3 comparable events, small sample</span>
+      </div>
+      <div class="ai-card-foot">
+        <button class="btn btn-primary btn-sm" data-approve="Invites queued to 86 people.">Approve &amp; send</button>
+        <button class="btn btn-outline btn-sm" data-toast="Opening the recipient list…">Edit list</button>
+        <button class="btn btn-ghost btn-sm" data-discard>Dismiss</button>
+      </div>
+    </article>
+
+    <!-- A second staged action: composition, not just volume -->
+    <article class="ai-card">
+      <div class="ai-card-head">
+        <span class="t-xs" style="font-weight:620;color:var(--ai-text)">Founders Dinner is missing a side of the table</span>
+        <span class="staged-badge">Staged</span>
+      </div>
+      <div class="ai-card-body col gap-3">
+        <p>
+          Your confirmed room is <strong>63% founders and 0% risk operators</strong><button class="cite" type="button">1<span class="cite-pop"><span class="src">Guest list · 32 confirmed</span><span class="snip">20 of 32 list founder roles. <mark>0</mark> list risk, compliance or fraud. Your two best-rated dinners both ran at <mark>15–20%</mark> risk operators.</span><a class="jump" href="guests.html">Open guest list →</a></span></button>.
+          The "fraud without friction" table has six seats and no one who does fraud.
+        </p>
+        <dl class="payload">
+          <dt>Action</dt><dd>Create coupon + targeted invite</dd>
+          <dt>Target</dt><dd>12 risk operators, fit &gt; 80</dd>
+          <dt>Content</dt><dd>Code <span class="code">RISKTABLE</span> · 40% off · 12 uses</dd>
+          <dt>Impact</dt><dd>−$408 gross if all redeem</dd>
+        </dl>
+        <div class="blast">
+          <div class="unit"><b>12</b><span>invites</span></div>
+          <div class="unit"><b>−$408</b><span>max discount</span></div>
+          <div class="unit"><b>0% → 16%</b><span>risk operators</span></div>
+        </div>
+        <span class="confidence" data-level="high"><span class="bars"><i></i><i></i><i></i></span> High · composition data is direct, not inferred</span>
+      </div>
+      <div class="ai-card-foot">
+        <button class="btn btn-primary btn-sm" data-approve="Coupon created and 12 invites queued.">Approve</button>
+        <a class="btn btn-outline btn-sm" href="coupons.html">Open in Promotions</a>
+        <button class="btn btn-ghost btn-sm" data-discard>Dismiss</button>
+      </div>
+    </article>
+
+    <!-- Pattern B4 — step ledger -->
+    <div class="card card-pad">
+      <p class="eyebrow" style="margin-bottom:var(--s-3)">Last run · 6 min ago</p>
+      <div class="ledger-steps">
+        <div class="step" data-state="done"><span class="glyph">✓</span><div class="grow"><span class="txt">Read 3 live events</span></div><span class="meta">0.4s</span></div>
+        <div class="step" data-state="done"><span class="glyph">✓</span><div class="grow"><span class="txt">Scored 1,284 audience members</span></div><span class="meta">2.1s</span></div>
+        <div class="step" data-state="done"><span class="glyph">✓</span><div class="grow"><span class="txt">Compared against 14 past events</span></div><span class="meta">0.9s</span></div>
+        <div class="step" data-state="done"><span class="glyph">✓</span><div class="grow"><span class="txt">Staged 2 proposals</span></div><span class="meta">—</span></div>
+      </div>
+      <p class="t-xs t-3 mt-4">Copilot never sends, charges or refunds on its own. Every action above
+        waits for you.</p>
+    </div>
+
+    <div class="col gap-2">
+      <p class="eyebrow">Ask about</p>
+      <button class="suggest" data-prompt="Which segment has the highest revenue per guest?"><span class="ico">◈</span> Which segment earns most per guest?</button>
+      <button class="suggest" data-prompt="Who should I invite to fill the fraud table?"><span class="ico">◕</span> Who fills the fraud table?</button>
+      <button class="suggest" data-prompt="Why did early-bird sales spike on 14 September?"><span class="ico">◧</span> Why did sales spike on 14 Sep?</button>
+    </div>
+  </div>
+
+  <div class="copilot-foot col gap-3">
+    <form class="copilot-input" data-copilot-form>
+      <textarea rows="1" placeholder="Ask about your events, guests or money…" aria-label="Ask the copilot"></textarea>
+      <button class="btn btn-primary btn-icon" type="submit" aria-label="Send">↑</button>
+    </form>
+    <div class="source-scope" data-toggle-group="multi">
+      <span>Reading</span>
+      <button class="scope-chip" type="button" aria-pressed="true">Events</button>
+      <button class="scope-chip" type="button" aria-pressed="true">Audience</button>
+      <button class="scope-chip" type="button" aria-pressed="true">Payments</button>
+    </div>
+  </div>
+</aside>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

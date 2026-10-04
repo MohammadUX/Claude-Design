@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout · Convene</title>
+<meta name="description" content="Register for Fintech Founders Dinner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/patterns.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234B2FE8'/><text x='16' y='23' font-family='Georgia,serif' font-size='19' fill='white' text-anchor='middle'>C</text></svg>">
+</head>
+<body>
+<header class="pub-nav">
+  <div class="pub-nav-inner">
+    <a class="brand" href="index.html" style="padding-left:0">
+      <span class="brand-mark">C</span>
+      <span class="brand-name">Convene</span>
+    </a>
+    <nav class="row gap-5 grow t-sm" aria-label="Main">
+      <a href="discover.html" style="font-weight:500;color:var(--text-2)">Discover</a>
+      <a href="event.html" style="font-weight:620;color:var(--text)">Calendars</a>
+      <a href="checkout.html" style="color:var(--text-2)">My tickets</a>
+    </nav>
+    <button class="btn btn-ghost btn-icon" data-theme-toggle aria-pressed="false" aria-label="Toggle dark mode"><span class="theme-icon">☀</span></button>
+    <a class="btn btn-outline btn-sm" href="dashboard.html">Organizer console</a>
+    <span class="avatar avatar-sm av-3">AO</span>
+  </div>
+</header>
+<main class="pub-main narrow">
+
+  <div class="row between wrap gap-4" style="margin-bottom:var(--s-6)">
+    <div>
+      <a class="t-xs t-2" href="event.html">← Back to event</a>
+      <h1 class="h1 mt-2">Fintech Founders Dinner</h1>
+      <p class="t-sm t-2">Thu 22 Oct · 7:00 PM · Soho, New York</p>
+    </div>
+    <div class="callout callout-warn" style="align-items:center">
+      <span>⏱</span><div><strong>19:42</strong> left — we're holding your seats</div>
+    </div>
+  </div>
+
+  <div class="split" data-order data-discount-pct="0" data-absorb="false">
+
+    <!-- ===== Left ===================================================== -->
+    <div class="col gap-6">
+
+      <!-- 1. Promo code sits ABOVE the tiers (Eventbrite learning), so a
+              discount never pushes the primary task around the page. -->
+      <section class="card">
+        <div class="card-head"><h2 class="h3">Have a code?</h2></div>
+        <div class="card-body">
+          <form class="input-group" data-coupon-form style="max-width:360px">
+            <input class="input" type="text" placeholder="Enter code" aria-label="Promo code" autocomplete="off">
+            <button class="btn btn-outline" type="submit">Apply</button>
+          </form>
+          <p class="err mt-2" data-coupon-err hidden>⚠ That code isn't valid for this event.</p>
+          <div class="callout callout-ok mt-2" data-coupon-ok hidden style="align-items:center">
+            <span class="code code-ok" data-coupon-code></span>
+            <span class="grow" data-coupon-note></span>
+            <button class="btn btn-ghost btn-sm" type="button" data-coupon-remove>Remove</button>
+          </div>
+          <p class="t-xs t-3 mt-2">Try <span class="code">EARLYBIRD</span> <span class="code">FIRSTTIME</span> or <span class="code">COMMUNITY</span></p>
+        </div>
+      </section>
+
+      <!-- 2. Tiers -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="h3">Choose your ticket</h2>
+          <span class="t-xs t-2">Max 2 per person</span>
+        </div>
+        <div class="card-body col gap-3">
+
+          <div class="tier" data-tier data-price="85" data-qty="0" data-max="2">
+            <div class="grow">
+              <p style="font-weight:620">Seat at the table</p>
+              <p class="t-xs t-2" style="margin-top:2px">Dinner, drinks, one table rotation. Sales end 21 Oct.</p>
+              <p class="price mt-2">$85.00</p>
+              <p class="fee-note">+$4.25 platform fee · +$2.76 processing</p>
+            </div>
+            <div class="stepper">
+              <button type="button" data-step="-1" disabled aria-label="Remove one">−</button>
+              <span class="qty" data-qty>0</span>
+              <button type="button" data-step="1" aria-label="Add one">+</button>
+            </div>
+          </div>
+
+          <div class="tier" data-tier data-price="140" data-qty="0" data-max="1">
+            <div class="grow">
+              <div class="row gap-2">
+                <p style="font-weight:620">Founder's table</p>
+                <span class="pill pill-warn">3 left</span>
+              </div>
+              <p class="t-xs t-2" style="margin-top:2px">Seated with a host. Limited to 12 across the night.</p>
+              <p class="price mt-2">$140.00</p>
+              <p class="fee-note">+$7.00 platform fee · +$4.36 processing</p>
+            </div>
+            <div class="stepper">
+              <button type="button" data-step="-1" disabled aria-label="Remove one">−</button>
+              <span class="qty" data-qty>0</span>
+              <button type="button" data-step="1" aria-label="Add one">+</button>
+            </div>
+          </div>
+
+          <div class="tier" data-soldout="true">
+            <div class="grow">
+              <div class="row gap-2">
+                <p style="font-weight:620">Community rate</p>
+                <span class="pill">Code required</span>
+              </div>
+              <p class="t-xs t-2" style="margin-top:2px">For first-time founders and non-profit operators.</p>
+              <p class="price mt-2">$35.00</p>
+            </div>
+            <span class="t-xs t-3" style="align-self:center">Enter a code to unlock</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Registration questions (Luma pattern: typed questions per ticket) -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="h3">A few questions from the host</h2>
+          <span class="t-xs t-2">Shared with other guests</span>
+        </div>
+        <div class="card-body col gap-5">
+          <div class="grid grid-2">
+            <div class="field"><label for="n">Full name</label><input class="input" id="n" value="Maya Rahman"></div>
+            <div class="field"><label for="e">Email</label><input class="input" id="e" type="email" value="maya@tideline.co"></div>
+          </div>
+          <div class="field">
+            <label for="co">Company and role</label>
+            <input class="input" id="co" placeholder="Tideline · Co-founder">
+            <p class="hint">Shown on your name card and in the guest list.</p>
+          </div>
+          <div class="field">
+            <label for="w">What are you working on right now?</label>
+            <textarea class="textarea" id="w" placeholder="One or two sentences."></textarea>
+            <p class="hint">This is what seats you at the right table — and it's the field Convene matches on.</p>
+          </div>
+          <div class="field">
+            <label for="d">Dietary requirements</label>
+            <select class="select" id="d">
+              <option>No restrictions</option><option>Vegetarian</option><option>Vegan</option>
+              <option>Halal</option><option>Gluten free</option><option>Other — I'll email</option>
+            </select>
+          </div>
+          <label class="switch">
+            <input type="checkbox" checked><span class="track"></span>
+            <span class="t-sm">Show me on the public guest list</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- 4. Payment -->
+      <section class="card">
+        <div class="card-head"><h2 class="h3">Payment</h2><span class="t-xs t-2">🔒 Secured by Stripe</span></div>
+        <div class="card-body col gap-4">
+          <div class="grid grid-3" data-select-group>
+            <div class="choice" data-selectable data-selected="true"><span class="dot"></span><span class="t-sm" style="font-weight:560">Card</span></div>
+            <div class="choice" data-selectable data-selected="false"><span class="dot"></span><span class="t-sm" style="font-weight:560">Apple&nbsp;Pay</span></div>
+            <div class="choice" data-selectable data-selected="false"><span class="dot"></span><span class="t-sm" style="font-weight:560">Google&nbsp;Pay</span></div>
+          </div>
+          <div class="field"><label for="cn">Card number</label><input class="input mono" id="cn" placeholder="1234 1234 1234 1234"></div>
+          <div class="grid grid-3">
+            <div class="field"><label for="ex">Expiry</label><input class="input mono" id="ex" placeholder="MM / YY"></div>
+            <div class="field"><label for="cv">CVC</label><input class="input mono" id="cv" placeholder="123"></div>
+            <div class="field"><label for="zp">Postcode</label><input class="input mono" id="zp" placeholder="10013"></div>
+          </div>
+          <p class="t-xs t-3">Approval required — your card is authorised now and charged only once the host approves you. If you're declined, the hold is released within 48 hours.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===== Right — order summary ===================================== -->
+    <div class="col gap-4 sticky-col">
+      <div class="card">
+        <div class="card-head"><h2 class="h3">Order</h2><span class="t-xs t-2"><span data-f-count>0</span> tickets</span></div>
+
+        <div class="card-body" data-order-empty>
+          <div class="empty" style="padding:var(--s-8) 0">
+            <span class="icon">◻</span>
+            <p class="t-sm t-2">Pick a ticket to see the full price.</p>
+          </div>
+        </div>
+
+        <div class="card-body col gap-4" data-order-filled hidden>
+          <div class="fees">
+            <div class="fee-line"><span class="lbl">Subtotal</span><span class="amt" data-f-subtotal>$0.00</span></div>
+            <div class="fee-line discount" data-discount-row hidden>
+              <span class="lbl">Discount · <span data-f-discount-label class="mono"></span></span>
+              <span class="amt" data-f-discount>−$0.00</span>
+            </div>
+            <div class="fee-line">
+              <span class="lbl">Platform fee <span class="info-i" title="Convene's 5% fee. The organizer can choose to absorb this.">i</span></span>
+              <span class="amt" data-f-platform>$0.00</span>
+            </div>
+            <div class="fee-line">
+              <span class="lbl">Card processing <span class="info-i" title="Stripe: 2.9% + $0.30 per order.">i</span></span>
+              <span class="amt" data-f-processor>$0.00</span>
+            </div>
+            <div class="fee-line">
+              <span class="lbl">Sales tax <span class="info-i" title="NY State and NYC combined, 8.875%.">i</span></span>
+              <span class="amt" data-f-tax>$0.00</span>
+            </div>
+            <div class="fee-line total"><span class="lbl" style="color:var(--text)">Total</span><span class="amt" data-f-total>$0.00</span></div>
+          </div>
+
+          <p class="t-xs t-3">
+            Three fees, three lines, three different payers — because they refund differently.
+            Tax and processing follow the refund; the platform fee is returned in full.
+          </p>
+        </div>
+
+        <div class="card-foot" style="flex-direction:column;gap:var(--s-3);align-items:stretch">
+          <button class="btn btn-primary btn-lg btn-block" data-pay-btn disabled
+                  data-open-target="confirm">
+            <span data-pay-label>Select a ticket</span>
+          </button>
+          <p class="t-xs t-3" style="text-align:center">By continuing you agree to Convene's terms and the host's refund policy.</p>
+        </div>
+      </div>
+
+      <div class="card card-pad col gap-2">
+        <p class="t-sm" style="font-weight:600">Full refund until 20 Oct</p>
+        <p class="t-xs t-2">After that, transfer your seat to anyone — no fee, no host approval needed.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ===== Confirmation — the ticket as an object ======================== -->
+<div class="scrim" data-scrim-for="confirm"></div>
+<div class="modal" id="confirm" role="dialog" aria-modal="true" aria-label="Order confirmed">
+  <div class="card-head">
+    <div>
+      <h2 class="h2">Request sent</h2>
+      <p class="t-sm t-2">Order <span class="mono">#CNV-80412</span></p>
+    </div>
+    <button class="btn btn-ghost btn-icon" data-close="confirm" aria-label="Close">✕</button>
+  </div>
+  <div class="card-body col gap-5">
+    <div class="callout callout-warn">
+      <span>⏳</span>
+      <div><strong>Pending host approval.</strong> Rina usually responds within a day. Your card is
+        authorised but not charged.</div>
+    </div>
+
+    <div class="ticket">
+      <div class="hero-art art-1" style="aspect-ratio:21/7;border-radius:var(--r-lg) var(--r-lg) 0 0;font-size:1.1rem">Fintech Founders Dinner</div>
+      <div class="card-body row gap-5">
+        <div class="qr" role="img" aria-label="Ticket QR code"></div>
+        <div class="col gap-3 grow">
+          <div><p class="eyebrow">Guest</p><p style="font-weight:620">Maya Rahman</p></div>
+          <div><p class="eyebrow">Ticket</p><p class="t-sm">Seat at the table × 1</p></div>
+          <div><p class="eyebrow">When</p><p class="t-sm">Thu 22 Oct · 7:00 PM EDT</p></div>
+          <div><p class="eyebrow">Reference</p><p class="t-sm mono">CNV-80412-A</p></div>
+        </div>
+      </div>
+      <div class="ticket-perf"></div>
+      <div class="card-body row gap-2 wrap">
+        <button class="btn btn-outline btn-sm" data-toast="Added to your calendar.">Add to calendar</button>
+        <button class="btn btn-outline btn-sm" data-toast="Pass added to Apple Wallet.">Add to Apple Wallet</button>
+        <button class="btn btn-ghost btn-sm" data-toast="Transfer link copied.">Transfer seat</button>
+      </div>
+    </div>
+
+    <div>
+      <p class="t-sm" style="font-weight:600;margin-bottom:var(--s-3)">While you wait — three people you'd meet</p>
+      <div class="col gap-2">
+        <div class="match"><span class="avatar av-1">AF</span><div><p class="name">Ana Ferreira</p><p class="role">Co-founder, Ribbon</p></div></div>
+        <div class="match"><span class="avatar av-2">DS</span><div><p class="name">Deepak Shah</p><p class="role">Founder, Cadence Pay</p></div></div>
+        <div class="match"><span class="avatar av-3">TV</span><div><p class="name">Tomás Vidal</p><p class="role">CTO, Loop</p></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="card-foot">
+    <a class="t-sm" href="discover.html" style="color:var(--accent-text);font-weight:600">Find another room →</a>
+    <button class="btn btn-primary btn-sm" data-close="confirm">Done</button>
+  </div>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
